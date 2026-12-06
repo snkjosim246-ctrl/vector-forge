@@ -18,7 +18,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:var(--bg);color:var(--txt);font-family:var(--font);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--txt);font-family:var(--font);font-size:19px;line-height:1.45;font-style:normal;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:radial-gradient(900px 480px at 85% -10%,rgba(233,180,76,.07),transparent 60%),
              radial-gradient(700px 500px at -10% 110%,rgba(64,90,180,.08),transparent 60%);}
@@ -32,24 +32,24 @@ header{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px
 .logo{display:flex;align-items:center;gap:12px;min-width:0}
 .logo-mark{width:40px;height:40px;flex:0 0 40px;border-radius:11px;display:grid;place-items:center;
   background:linear-gradient(145deg,#2a2113,#171208);border:1px solid #4a3a17;box-shadow:inset 0 1px 0 rgba(245,205,110,.35),0 6px 18px rgba(0,0,0,.45)}
-.logo h1{font-size:19px;font-weight:800;letter-spacing:.4px;line-height:1.05;white-space:nowrap}
+.logo h1{font-size:25px;font-weight:800;letter-spacing:.4px;line-height:1.05;white-space:nowrap}
 .logo h1 b{color:var(--gold);font-weight:800}
-.logo small{display:block;font-size:9.5px;font-weight:600;letter-spacing:2.6px;color:var(--dim);text-transform:uppercase;margin-top:2px}
+.logo small{display:block;font-size:13px;font-weight:600;letter-spacing:2.6px;color:var(--dim);text-transform:uppercase;margin-top:2px}
 .hspace{flex:1}
 .pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;border:1px solid var(--line2);
-  background:var(--panel2);font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap}
+  background:var(--panel2);font-size:16.5px;font-weight:600;color:var(--mut);white-space:nowrap}
 .pill .dot{width:8px;height:8px;border-radius:50%;background:var(--dim)}
 .pill.ok{color:#bfe9d2;border-color:rgba(62,207,122,.4)}.pill.ok .dot{background:var(--ok);box-shadow:0 0 8px rgba(62,207,122,.8)}
 .pill.bad{color:#f6c6c3;border-color:rgba(240,86,79,.4)}.pill.bad .dot{background:var(--bad)}
-.ver{font-size:11px;color:var(--dim);font-family:var(--mono)}
-.hactive{font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--dim);white-space:nowrap;font-family:var(--mono)}
+.ver{font-size:15px;color:var(--dim);font-family:var(--mono)}
+.hactive{font-size:15px;font-weight:700;letter-spacing:.4px;color:var(--dim);white-space:nowrap;font-family:var(--mono)}
 .hactive.ok{color:var(--ok)}
 .hactive.bad{color:var(--bad,#e05d5d)}
 
 /* ---------- tabs ---------- */
 nav.tabs{position:relative;z-index:5;display:flex;gap:6px;padding:14px 22px 0;max-width:1460px;margin:0 auto;width:100%}
 nav.tabs button{appearance:none;border:1px solid transparent;background:transparent;color:var(--mut);
-  font-size:13.5px;font-weight:650;padding:10px 18px;border-radius:11px 11px 0 0;letter-spacing:.2px;transition:.15s}
+  font-size:17.5px;font-weight:650;padding:10px 18px;border-radius:11px 11px 0 0;letter-spacing:.2px;transition:.15s}
 nav.tabs button:hover{color:var(--txt)}
 nav.tabs button.on{color:var(--txt);background:var(--panel);border-color:var(--line);border-bottom-color:var(--panel);
   box-shadow:0 -6px 18px rgba(0,0,0,.25)}
@@ -62,20 +62,20 @@ main{position:relative;z-index:4;max-width:1460px;margin:0 auto;padding:0 22px 3
 .col-l{padding:22px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px;background:linear-gradient(180deg,rgba(255,255,255,.012),transparent)}
 .col-r{padding:22px;display:flex;flex-direction:column;gap:18px;min-width:0;background:var(--bg2);border-radius:0 var(--rad) var(--rad) 0}
 .full{padding:22px}
-h2.sec{font-size:11px;font-weight:750;letter-spacing:2.2px;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
-h2.sec .r{float:right;letter-spacing:.4px;text-transform:none;font-weight:600;color:var(--mut);font-size:11px}
-.field label{display:block;font-size:12.5px;font-weight:650;color:#c8cede;margin-bottom:7px}
+h2.sec{font-size:15px;font-weight:750;letter-spacing:2.2px;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
+h2.sec .r{float:right;letter-spacing:.4px;text-transform:none;font-weight:600;color:var(--mut);font-size:15px}
+.field label{display:block;font-size:16.5px;font-weight:650;color:#c8cede;margin-bottom:7px}
 .field label span{color:var(--dim);font-weight:500}
 textarea.ta,input.in,select.sel{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:var(--rad-s);
-  color:var(--txt);padding:11px 13px;font-size:13.5px;outline:none;transition:border-color .15s, box-shadow .15s}
+  color:var(--txt);padding:11px 13px;font-size:17.5px;outline:none;transition:border-color .15s, box-shadow .15s}
 textarea.ta{min-height:104px;resize:vertical;line-height:1.55}
 textarea.ta:focus,input.in:focus,select.sel:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim)}
 select.sel{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
-.hint{font-size:11.5px;color:var(--dim);margin-top:6px;line-height:1.45}
+.hint{font-size:15px;color:var(--dim);margin-top:6px;line-height:1.45}
 
 /* segmented */
 .seg{display:flex;background:var(--bg);border:1px solid var(--line2);border-radius:10px;padding:3px;gap:3px;flex-wrap:wrap}
-.seg button{flex:1 1 auto;border:0;background:transparent;color:var(--mut);font-size:12px;font-weight:650;padding:7px 6px;border-radius:7px;transition:.13s;white-space:nowrap}
+.seg button{flex:1 1 auto;border:0;background:transparent;color:var(--mut);font-size:16.5px;font-weight:650;padding:7px 6px;border-radius:7px;transition:.13s;white-space:nowrap}
 .seg button:hover{color:var(--txt)}
 .seg button.on{background:var(--panel3);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--line2)}
 
@@ -84,7 +84,7 @@ select.sel{appearance:none;background-image:linear-gradient(45deg,transparent 50
 .pal-row{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:.13s;background:var(--bg)}
 .pal-row:hover{border-color:var(--line2)}
 .pal-row.on{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-dim)}
-.pal-row .nm{font-size:12.5px;font-weight:600;flex:1}
+.pal-row .nm{font-size:16.5px;font-weight:600;flex:1}
 .swatches{display:flex;gap:4px}
 .sw{width:17px;height:17px;border-radius:5px;border:1px solid rgba(255,255,255,.16)}
 .custom-pal{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -96,7 +96,7 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:5px;
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:var(--gold);border:2px solid #0c0e13;box-shadow:0 0 0 1px var(--gold),0 3px 8px rgba(0,0,0,.5);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--gold);border:2px solid #0c0e13;cursor:pointer}
 .rng-row{display:flex;align-items:center;gap:12px}
-.rng-row output{font-family:var(--mono);font-size:12px;color:var(--gold2);min-width:38px;text-align:right}
+.rng-row output{font-family:var(--mono);font-size:16.5px;color:var(--gold2);min-width:38px;text-align:right}
 
 /* toggle */
 .tgl{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
@@ -106,10 +106,10 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .tgl .tr::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#aab;transition:.15s}
 .tgl input:checked + .tr{background:var(--gold)}
 .tgl input:checked + .tr::after{left:21px;background:#171207}
-.tgl .tl{font-size:13px;font-weight:600;color:#c8cede}
+.tgl .tl{font-size:17.5px;font-weight:600;color:#c8cede}
 
 /* buttons */
-.btn{appearance:none;border:1px solid var(--line2);background:var(--panel3);color:var(--txt);font-size:13px;font-weight:700;
+.btn{appearance:none;border:1px solid var(--line2);background:var(--panel3);color:var(--txt);font-size:17.5px;font-weight:700;
   padding:10px 16px;border-radius:10px;transition:.14s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn:hover{border-color:#3a4260;transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
@@ -117,30 +117,30 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .btn.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;border-color:#8a6a1f;box-shadow:0 8px 22px rgba(233,180,76,.22),inset 0 1px 0 rgba(255,255,255,.5)}
 .btn.primary:hover{filter:brightness(1.06)}
 .btn.gold-ghost{background:var(--gold-dim);color:var(--gold2);border-color:rgba(233,180,76,.45)}
-.btn.sm{padding:7px 11px;font-size:12px;border-radius:8px}
+.btn.sm{padding:7px 11px;font-size:16.5px;border-radius:8px}
 .btn.block{width:100%;padding:13px}
 .spin{width:15px;height:15px;border-radius:50%;border:2px solid rgba(0,0,0,.25);border-top-color:#1a1405;animation:sp .7s linear infinite;display:none}
 .busy .spin{display:inline-block}
 @keyframes sp{to{transform:rotate(360deg)}}
-.statusline{font-size:12.5px;color:var(--mut);min-height:18px}
+.statusline{font-size:16.5px;color:var(--mut);min-height:18px}
 .statusline.err{color:#f39a94}
 .statusline.ok{color:#8fe3b4}
 
 /* dropzone */
 .drop{border:1.6px dashed #333c56;border-radius:var(--rad);background:var(--bg);padding:26px 16px;text-align:center;cursor:pointer;transition:.15s}
 .drop:hover,.drop.over{border-color:var(--gold);background:var(--gold-dim)}
-.drop .big{font-size:14px;font-weight:700}
-.drop .small{font-size:12px;color:var(--dim);margin-top:4px}
+.drop .big{font-size:19px;font-weight:700}
+.drop .small{font-size:16.5px;color:var(--dim);margin-top:4px}
 .drop img{max-width:100%;max-height:170px;border-radius:8px;margin-bottom:8px}
 
 /* ---------- stage ---------- */
 .stage-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.stage-title{font-size:15px;font-weight:750;letter-spacing:.2px}
-.stage-title span{color:var(--dim);font-weight:600;font-size:12.5px;margin-left:8px}
+.stage-title{font-size:20.5px;font-weight:750;letter-spacing:.2px}
+.stage-title span{color:var(--dim);font-weight:600;font-size:16.5px;margin-left:8px}
 .stage-tools{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .zoomctl{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 10px}
-.zoomctl button{width:24px;height:24px;border-radius:6px;border:1px solid var(--line2);background:var(--panel3);color:var(--txt);font-size:14px;line-height:1}
-.zoomctl output{font-family:var(--mono);font-size:12px;color:var(--gold2);min-width:44px;text-align:center}
+.zoomctl button{width:24px;height:24px;border-radius:6px;border:1px solid var(--line2);background:var(--panel3);color:var(--txt);font-size:19px;line-height:1}
+.zoomctl output{font-family:var(--mono);font-size:16.5px;color:var(--gold2);min-width:44px;text-align:center}
 .stage{position:relative;border:1px solid var(--line);border-radius:var(--rad);min-height:430px;overflow:hidden;display:grid;place-items:center;background:#0a0b0f}
 .stage.checker{background:repeating-conic-gradient(#2b2f38 0% 25%, #22252d 0% 50%) 0 0/26px 26px}
 .stage.white{background:#f4f4f2}
@@ -148,29 +148,29 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .stage .holder{transition:transform .12s ease;display:grid;place-items:center;padding:26px;width:100%;height:100%}
 .stage .holder svg{width:100%;height:100%;max-width:540px;max-height:500px;filter:drop-shadow(0 10px 28px rgba(0,0,0,.35))}
 .stage .empty{text-align:center;color:var(--dim);padding:40px 20px}
-.stage .empty .big{font-size:15px;font-weight:700;color:var(--mut);margin-bottom:5px}
+.stage .empty .big{font-size:20.5px;font-weight:700;color:var(--mut);margin-bottom:5px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:0}
 .split .half{padding:14px;display:grid;place-items:center;min-height:300px}
 .split .half img{max-width:100%;max-height:380px}
 .split .half + .half{border-left:1px solid var(--line)}
-.half-tag{position:absolute;font-size:10px;font-weight:750;letter-spacing:1.6px;color:var(--dim);text-transform:uppercase}
+.half-tag{position:absolute;font-size:14px;font-weight:750;letter-spacing:1.6px;color:var(--dim);text-transform:uppercase}
 
 /* ---------- result cards ---------- */
 .rcards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:17px 18px}
-.card h3{font-size:11px;font-weight:750;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.badge{margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:1.2px;padding:4px 10px;border-radius:99px}
+.card h3{font-size:15px;font-weight:750;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.badge{margin-left:auto;font-size:14px;font-weight:800;letter-spacing:1.2px;padding:4px 10px;border-radius:99px}
 .badge.ready{background:rgba(62,207,122,.14);color:var(--ok);border:1px solid rgba(62,207,122,.45)}
 .badge.notready{background:rgba(240,161,60,.12);color:var(--warn);border:1px solid rgba(240,161,60,.4)}
 .badge.none{background:var(--panel3);color:var(--dim);border:1px solid var(--line2)}
-.qc{list-style:none;display:flex;flex-direction:column;gap:7.5px;font-size:13px}
+.qc{list-style:none;display:flex;flex-direction:column;gap:7.5px;font-size:17.5px}
 .qc li{display:flex;gap:9px;align-items:baseline;color:#c8cede}
 .qc li .st{font-weight:800;width:16px;flex:0 0 16px;text-align:center}
 .qc li.pass .st{color:var(--ok)} .qc li.fail .st{color:var(--bad)} .qc li.na{color:var(--dim)} .qc li.na .st{color:var(--dim)}
-.qc li .val{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
-.meta-title{font-size:14.5px;font-weight:700;line-height:1.4;margin-bottom:9px}
+.qc li .val{margin-left:auto;font-family:var(--mono);font-size:15px;color:var(--dim)}
+.meta-title{font-size:19px;font-weight:700;line-height:1.4;margin-bottom:9px}
 .kw-wrap{display:flex;flex-wrap:wrap;gap:5px;max-height:118px;overflow:auto;padding-right:4px}
-.kw{font-size:11px;background:var(--panel3);border:1px solid var(--line2);color:#c8cede;border-radius:99px;padding:3.5px 9px}
+.kw{font-size:15px;background:var(--panel3);border:1px solid var(--line2);color:#c8cede;border-radius:99px;padding:3.5px 9px}
 .kw.hot{border-color:rgba(233,180,76,.55);color:var(--gold2)}
 .exp-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 
@@ -181,65 +181,65 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
 .lib-thumb{height:138px;display:grid;place-items:center;background:repeating-conic-gradient(#262a33 0% 25%,#1e2129 0% 50%) 0 0/20px 20px;padding:12px}
 .lib-thumb img{max-width:100%;max-height:100%}
 .lib-body{padding:11px 12px}
-.lib-name{font-size:12.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lib-sub{font-size:11px;color:var(--dim);margin:2px 0 9px}
+.lib-name{font-size:16.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-sub{font-size:15px;color:var(--dim);margin:2px 0 9px}
 .lib-acts{display:flex;gap:6px}
 .lib-acts .btn{flex:1}
 .empty-lib{border:1.4px dashed #333c56;border-radius:var(--rad);padding:44px 20px;text-align:center;color:var(--dim)}
 
 /* ---------- settings ---------- */
 .set-wrap{max-width:640px;display:flex;flex-direction:column;gap:18px}
-.sig{margin-top:26px;text-align:right;font-size:12px;color:var(--dim)}
-.sig b{color:var(--gold);font-family:cursive;font-size:15px;font-weight:600}
-footer{max-width:1460px;margin:0 auto;padding:16px 22px 26px;color:var(--dim);font-size:11.5px;display:flex;gap:10px;flex-wrap:wrap}
+.sig{margin-top:26px;text-align:right;font-size:16.5px;color:var(--dim)}
+.sig b{color:var(--gold);font-family:cursive;font-size:20.5px;font-weight:600}
+footer{max-width:1460px;margin:0 auto;padding:16px 22px 26px;color:var(--dim);font-size:15px;display:flex;gap:10px;flex-wrap:wrap}
 footer .r{margin-left:auto}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:#1d2331;border:1px solid var(--line2);color:var(--txt);
-  padding:11px 18px;border-radius:11px;font-size:13px;font-weight:600;box-shadow:var(--shadow);z-index:99;transition:transform .25s ease;max-width:92vw;text-align:center}
+  padding:11px 18px;border-radius:11px;font-size:17.5px;font-weight:600;box-shadow:var(--shadow);z-index:99;transition:transform .25s ease;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
 .hidden{display:none !important}
 
 /* ---------- v1.1 additions ---------- */
-.creditline{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.creditline{font-size:16.5px;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .creditline b{color:var(--gold2)}
 .creditline .pro{color:var(--ok);font-weight:800;letter-spacing:.6px}
-.dupwarn{margin-top:11px;padding:10px 12px;border-radius:10px;background:rgba(240,86,79,.1);border:1px solid rgba(240,86,79,.45);color:#f6c6c3;font-size:12.5px;line-height:1.45}
+.dupwarn{margin-top:11px;padding:10px 12px;border-radius:10px;background:rgba(240,86,79,.1);border:1px solid rgba(240,86,79,.45);color:#f6c6c3;font-size:16.5px;line-height:1.45}
 .dupwarn b{color:#ffb3ae}
 .editorbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:11px 13px;border:1px solid var(--gold);border-radius:var(--rad);background:var(--gold-dim)}
-.editorbar .gname{font-weight:750;font-size:13px}
-.editorbar .gname span{color:var(--dim);font-weight:600;font-size:11.5px;display:block}
+.editorbar .gname{font-weight:750;font-size:17.5px}
+.editorbar .gname span{color:var(--dim);font-weight:600;font-size:15px;display:block}
 .editorbar input[type=color]{width:38px;height:32px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);padding:2px;cursor:pointer}
 .stage svg g.sel{filter:drop-shadow(0 0 7px rgba(233,180,76,.95)) drop-shadow(0 0 2px rgba(233,180,76,.9))}
 .variantbar{border:1px solid var(--line);border-radius:var(--rad);background:var(--panel);padding:15px 17px}
-.variantbar h3{font-size:11px;font-weight:750;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.variantbar h3{font-size:15px;font-weight:750;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
 .var-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:11px}
 .var-item{border:1px solid var(--line2);border-radius:11px;overflow:hidden;background:var(--bg)}
 .var-item .vthumb{height:104px;display:grid;place-items:center;background:repeating-conic-gradient(#262a33 0% 25%,#1e2129 0% 50%) 0 0/18px 18px;padding:9px}
 .var-item .vthumb svg{max-width:100%;max-height:100%}
-.var-item .vlab{font-size:11px;font-weight:650;padding:7px 9px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.var-item .vlab{font-size:15px;font-weight:650;padding:7px 9px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .var-item .vacts{display:flex;gap:6px;padding:6px 9px 10px}
 .var-item .vacts .btn{flex:1}
 .niches{display:flex;flex-wrap:wrap;gap:6px}
-.niche{font-size:11.5px;font-weight:650;background:var(--panel3);border:1px solid var(--line2);color:#c8cede;border-radius:99px;padding:5px 11px;cursor:pointer;transition:.13s}
+.niche{font-size:15px;font-weight:650;background:var(--panel3);border:1px solid var(--line2);color:#c8cede;border-radius:99px;padding:5px 11px;cursor:pointer;transition:.13s}
 .niche:hover{border-color:var(--gold);color:var(--gold2)}
 .setlist{display:flex;flex-direction:column;gap:7px;max-height:300px;overflow:auto}
-.setlist .srow{display:flex;align-items:center;gap:9px;font-size:12.5px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+.setlist .srow{display:flex;align-items:center;gap:9px;font-size:16.5px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
 .setlist .srow .nm{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.setlist .srow .mt{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.setlist .srow .mt{font-family:var(--mono);font-size:15px;color:var(--dim)}
 .lib-badges{display:inline-flex;gap:5px;margin-left:6px}
-.lib-badges .lb{font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;border:1px solid var(--line2);color:var(--dim)}
+.lib-badges .lb{font-size:14px;font-weight:800;padding:2px 7px;border-radius:99px;border:1px solid var(--line2);color:var(--dim)}
 .lib-badges .lb.on-acc{background:rgba(62,207,122,.15);color:var(--ok);border-color:rgba(62,207,122,.5)}
 .lib-badges .lb.on-sold{background:rgba(233,180,76,.16);color:var(--gold2);border-color:rgba(233,180,76,.55)}
 .modal-wrap{position:fixed;inset:0;background:rgba(4,5,8,.72);backdrop-filter:blur(4px);z-index:200;display:grid;place-items:center;padding:18px}
 .modal{background:var(--panel);border:1px solid var(--line2);border-radius:16px;max-width:560px;width:100%;padding:24px;box-shadow:var(--shadow);max-height:88vh;overflow:auto}
-.modal h3{font-size:16px;font-weight:800;margin-bottom:4px}
-.modal .sub{color:var(--mut);font-size:12.5px;margin-bottom:14px}
-.modal ul.chk{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px;margin-bottom:18px}
+.modal h3{font-size:22px;font-weight:800;margin-bottom:4px}
+.modal .sub{color:var(--mut);font-size:16.5px;margin-bottom:14px}
+.modal ul.chk{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:17.5px;margin-bottom:18px}
 .modal ul.chk li{display:flex;gap:9px;line-height:1.45}
 .modal ul.chk li .st{font-weight:800;flex:0 0 16px;text-align:center}
 .modal ul.chk li.ok .st{color:var(--ok)} .modal ul.chk li.warn .st{color:var(--warn)} .modal ul.chk li.stop .st{color:var(--bad)}
 .guide-sec{margin-bottom:20px}
-.guide-sec h3{font-size:13px;font-weight:750;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}
-.guide-sec p,.guide-sec li{font-size:13.5px;color:#c8cede;line-height:1.55}
+.guide-sec h3{font-size:17.5px;font-weight:750;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold2);margin-bottom:8px}
+.guide-sec p,.guide-sec li{font-size:17.5px;color:#c8cede;line-height:1.55}
 .guide-sec ul{padding-left:19px;display:flex;flex-direction:column;gap:4px}
 .pal-doc{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
 .pal-doc .sw{width:19px;height:19px}
@@ -259,10 +259,10 @@ footer .r{margin-left:auto}
 /* ---------- v1.1.1 responsive + view switcher (layout only) ---------- */
 .verstack{display:flex;flex-direction:column;align-items:flex-end;line-height:1.3}
 .verstack .ver{line-height:1.2}
-.credit{font-size:10px;font-weight:600;letter-spacing:.5px;color:var(--dim);white-space:nowrap}
+.credit{font-size:14px;font-weight:600;letter-spacing:.5px;color:var(--dim);white-space:nowrap}
 .credit b{color:var(--gold2);font-weight:700}
 .viewseg{display:flex;background:var(--panel2);border:1px solid var(--line2);border-radius:99px;padding:3px;gap:2px}
-.viewseg button{appearance:none;border:0;background:transparent;color:var(--mut);font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:99px;transition:.13s;white-space:nowrap;min-height:24px}
+.viewseg button{appearance:none;border:0;background:transparent;color:var(--mut);font-size:15px;font-weight:700;padding:5px 12px;border-radius:99px;transition:.13s;white-space:nowrap;min-height:24px}
 .viewseg button:hover{color:var(--txt)}
 .viewseg button.on{background:var(--panel3);color:var(--gold2);box-shadow:inset 0 0 0 1px var(--line2)}
 @media (max-width:960px){
@@ -285,7 +285,7 @@ footer .r{margin-left:auto}
   nav.tabs button{min-height:44px}
   .btn{min-height:42px}
   .seg button{min-height:40px}
-  textarea.ta,input.in,select.sel{font-size:15px}
+  textarea.ta,input.in,select.sel{font-size:20.5px}
   .col-l,.col-r{padding:18px}
   .lib-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
 }
@@ -298,34 +298,34 @@ footer .r{margin-left:auto}
 @media (max-width:768px){
   html:not(.view-desktop) header{flex-wrap:wrap;gap:8px 10px;padding:10px 12px}
   html:not(.view-desktop) .logo-mark{width:34px;height:34px;flex:0 0 34px;border-radius:9px}
-  html:not(.view-desktop) .logo h1{font-size:17px}
-  html:not(.view-desktop) .pill{font-size:11px;padding:5px 9px}
+  html:not(.view-desktop) .logo h1{font-size:22px}
+  html:not(.view-desktop) .pill{font-size:15px;padding:5px 9px}
   html:not(.view-desktop) .pill{order:8;max-width:182px}
   html:not(.view-desktop) #keyPillTxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   html:not(.view-desktop) .viewseg{order:9;flex:1 1 0%;min-width:0}
-  html:not(.view-desktop) .viewseg button{flex:1;min-height:36px;font-size:12px;padding:5px 4px}
+  html:not(.view-desktop) .viewseg button{flex:1;min-height:36px;font-size:16.5px;padding:5px 4px}
   html:not(.view-desktop) nav.tabs{overflow-x:auto;padding:10px 10px 0;gap:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   html:not(.view-desktop) nav.tabs::-webkit-scrollbar{display:none}
-  html:not(.view-desktop) nav.tabs button{min-height:44px;padding:10px 14px;font-size:14px;white-space:nowrap;flex:0 0 auto}
+  html:not(.view-desktop) nav.tabs button{min-height:44px;padding:10px 14px;font-size:19px;white-space:nowrap;flex:0 0 auto}
   html:not(.view-desktop) main{padding:0 10px 24px}
   html:not(.view-desktop) .full{padding:16px 14px}
-  html:not(.view-desktop) footer{padding:14px 12px 22px;font-size:12px}
-  html:not(.view-desktop) .field label{font-size:14px}
-  html:not(.view-desktop) textarea.ta,html:not(.view-desktop) input.in,html:not(.view-desktop) select.sel{font-size:16px}
-  html:not(.view-desktop) .sheet input[type="text"],html:not(.view-desktop) .sheet input[type="date"],html:not(.view-desktop) .sheet select:not(.sel){font-size:16px;min-height:44px;padding:10px 12px;background:var(--bg);border:1px solid var(--line2);border-radius:var(--rad-s);color:var(--txt);outline:none;color-scheme:dark}
-  html:not(.view-desktop) .hint{font-size:12.5px}
-  html:not(.view-desktop) .btn{min-height:44px;font-size:14px}
+  html:not(.view-desktop) footer{padding:14px 12px 22px;font-size:16.5px}
+  html:not(.view-desktop) .field label{font-size:19px}
+  html:not(.view-desktop) textarea.ta,html:not(.view-desktop) input.in,html:not(.view-desktop) select.sel{font-size:22px}
+  html:not(.view-desktop) .sheet input[type="text"],html:not(.view-desktop) .sheet input[type="date"],html:not(.view-desktop) .sheet select:not(.sel){font-size:22px;min-height:44px;padding:10px 12px;background:var(--bg);border:1px solid var(--line2);border-radius:var(--rad-s);color:var(--txt);outline:none;color-scheme:dark}
+  html:not(.view-desktop) .hint{font-size:16.5px}
+  html:not(.view-desktop) .btn{min-height:44px;font-size:19px}
   html:not(.view-desktop) .btn.sm{min-height:44px}
-  html:not(.view-desktop) .seg button{min-height:44px;font-size:13.5px;padding:10px 8px}
-  html:not(.view-desktop) .niche{font-size:13px;padding:9px 13px;min-height:40px;display:inline-flex;align-items:center}
+  html:not(.view-desktop) .seg button{min-height:44px;font-size:17.5px;padding:10px 8px}
+  html:not(.view-desktop) .niche{font-size:17.5px;padding:9px 13px;min-height:40px;display:inline-flex;align-items:center}
   html:not(.view-desktop) input[type="range"]{height:27px;padding:11px 0;background-clip:content-box}
   html:not(.view-desktop) .tgl .tr{width:46px;height:26px;flex:0 0 46px}
   html:not(.view-desktop) .tgl .tr::after{width:20px;height:20px}
   html:not(.view-desktop) .tgl input:checked + .tr::after{left:23px}
-  html:not(.view-desktop) .tgl .tl{font-size:14px}
+  html:not(.view-desktop) .tgl .tl{font-size:19px}
   html:not(.view-desktop) .drop{padding:22px 12px}
-  html:not(.view-desktop) .statusline{font-size:13px}
-  html:not(.view-desktop) .kw{font-size:12px;padding:5px 10px}
+  html:not(.view-desktop) .statusline{font-size:17.5px}
+  html:not(.view-desktop) .kw{font-size:16.5px;padding:5px 10px}
   html:not(.view-desktop) .exp-row .btn{flex:1 1 140px}
   html:not(.view-desktop) .editorbar .btn{flex:1 1 auto}
   html:not(.view-desktop) .editorbar input[type="color"]{width:44px;height:40px}
@@ -333,18 +333,18 @@ footer .r{margin-left:auto}
   html:not(.view-desktop) .variantbar{padding:13px}
   html:not(.view-desktop) .rcards{grid-template-columns:1fr}
   html:not(.view-desktop) .card{padding:15px 14px}
-  html:not(.view-desktop) .qc{font-size:14px;gap:9px}
-  html:not(.view-desktop) .meta-title{font-size:15.5px}
+  html:not(.view-desktop) .qc{font-size:19px;gap:9px}
+  html:not(.view-desktop) .meta-title{font-size:20.5px}
   html:not(.view-desktop) .lib-grid{grid-template-columns:1fr 1fr;gap:11px}
   html:not(.view-desktop) .lib-thumb{height:118px}
   html:not(.view-desktop) .lib-acts{flex-wrap:wrap}
   html:not(.view-desktop) .lib-acts .btn{flex:1 1 44%}
   html:not(.view-desktop) .setlist .srow{flex-wrap:wrap}
   html:not(.view-desktop) .set-wrap{max-width:100%}
-  html:not(.view-desktop) .guide-sec p,html:not(.view-desktop) .guide-sec li{font-size:14.5px}
+  html:not(.view-desktop) .guide-sec p,html:not(.view-desktop) .guide-sec li{font-size:19px}
   html:not(.view-desktop) .modal{padding:18px 16px}
-  html:not(.view-desktop) .modal ul.chk{font-size:14px}
-  html:not(.view-desktop) .toast{width:calc(100vw - 24px);font-size:14px}
+  html:not(.view-desktop) .modal ul.chk{font-size:19px}
+  html:not(.view-desktop) .toast{width:calc(100vw - 24px);font-size:19px}
   html:not(.view-desktop) .custom-pal .sw{width:30px;height:30px}
   html:not(.view-desktop) .custom-pal input[type="color"]{width:44px;height:40px}
   html:not(.view-desktop) .sheet > #variantBar{margin:12px 12px 0}
@@ -358,10 +358,10 @@ footer .r{margin-left:auto}
   html:not(.view-desktop) #sheetWork .stage-tools{margin-left:0;width:100%;gap:6px}
   html:not(.view-desktop) #sheetWork #bgSeg{min-width:0 !important;flex:1 1 auto}
   html:not(.view-desktop) #sheetWork #zoomFit{display:none}
-  html:not(.view-desktop) #sheetWork .stage-tools .seg button{min-height:30px;font-size:11.5px;padding:5px 4px}
+  html:not(.view-desktop) #sheetWork .stage-tools .seg button{min-height:30px;font-size:15px;padding:5px 4px}
   html:not(.view-desktop) #sheetWork .zoomctl{padding:3px 6px;gap:5px}
-  html:not(.view-desktop) #sheetWork .zoomctl button{width:30px;height:30px;font-size:14px}
-  html:not(.view-desktop) #sheetWork .zoomctl output{min-width:36px;font-size:11px}
+  html:not(.view-desktop) #sheetWork .zoomctl button{width:30px;height:30px;font-size:19px}
+  html:not(.view-desktop) #sheetWork .zoomctl output{min-width:36px;font-size:15px}
   html:not(.view-desktop) #sheetWork .stage{flex:1 1 auto;min-height:0;margin:8px 10px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03),0 10px 30px rgba(0,0,0,.35)}
   html:not(.view-desktop) #sheetWork .stage .holder{padding:10px}
   html:not(.view-desktop) #sheetWork .stage .holder svg{max-height:none}
@@ -370,56 +370,56 @@ footer .r{margin-left:auto}
   html:not(.view-desktop) #sheetWork .split .half + .half{border-left:0;border-top:1px solid var(--line)}
   html:not(.view-desktop) #sheetWork .editorbar{margin:0 10px 10px;padding:9px 10px}
   html:not(.view-desktop) #sheetWork .editorbar .btn{min-height:40px}
-  html:not(.view-desktop) #sheetWork .col-l h2.sec{font-size:10px}
-  html:not(.view-desktop) #sheetWork .col-l .field label{font-size:12px;margin-bottom:5px}
-  html:not(.view-desktop) #sheetWork .col-l textarea.ta{font-size:14px;min-height:84px;padding:10px}
-  html:not(.view-desktop) #sheetWork .col-l input.in,html:not(.view-desktop) #sheetWork .col-l select.sel{font-size:14px;padding:10px}
-  html:not(.view-desktop) #sheetWork .col-l .hint{font-size:10.5px;margin-top:4px;line-height:1.4}
-  html:not(.view-desktop) #sheetWork .col-l .seg button{min-height:40px;font-size:12px;padding:8px 4px}
-  html:not(.view-desktop) #sheetWork .col-l .btn{min-height:44px;font-size:13px;padding:10px 8px}
-  html:not(.view-desktop) #sheetWork .col-l .btn.sm{min-height:40px;font-size:12px}
+  html:not(.view-desktop) #sheetWork .col-l h2.sec{font-size:14px}
+  html:not(.view-desktop) #sheetWork .col-l .field label{font-size:16.5px;margin-bottom:5px}
+  html:not(.view-desktop) #sheetWork .col-l textarea.ta{font-size:19px;min-height:84px;padding:10px}
+  html:not(.view-desktop) #sheetWork .col-l input.in,html:not(.view-desktop) #sheetWork .col-l select.sel{font-size:19px;padding:10px}
+  html:not(.view-desktop) #sheetWork .col-l .hint{font-size:14px;margin-top:4px;line-height:1.4}
+  html:not(.view-desktop) #sheetWork .col-l .seg button{min-height:40px;font-size:16.5px;padding:8px 4px}
+  html:not(.view-desktop) #sheetWork .col-l .btn{min-height:44px;font-size:17.5px;padding:10px 8px}
+  html:not(.view-desktop) #sheetWork .col-l .btn.sm{min-height:40px;font-size:16.5px}
   html:not(.view-desktop) #sheetWork .col-l .btn.primary.block{position:sticky;bottom:0;z-index:3;box-shadow:0 -8px 18px rgba(8,9,12,.65),0 8px 22px rgba(233,180,76,.22)}
   html:not(.view-desktop) #sheetWork .col-l .pal-row{flex-wrap:wrap;row-gap:5px;padding:8px;min-height:0}
-  html:not(.view-desktop) #sheetWork .col-l .pal-row .nm{flex:1 1 100%;font-size:12px}
+  html:not(.view-desktop) #sheetWork .col-l .pal-row .nm{flex:1 1 100%;font-size:16.5px}
   html:not(.view-desktop) #sheetWork .col-l .sw{width:15px;height:15px}
   html:not(.view-desktop) #sheetWork .col-l .custom-pal .sw{width:24px;height:24px}
-  html:not(.view-desktop) #sheetWork .col-l .niche{font-size:11px;padding:6px 9px;min-height:34px}
+  html:not(.view-desktop) #sheetWork .col-l .niche{font-size:15px;padding:6px 9px;min-height:34px}
   html:not(.view-desktop) #sheetWork .col-l .drop{padding:14px 8px}
-  html:not(.view-desktop) #sheetWork .col-l .drop .big{font-size:12.5px}
-  html:not(.view-desktop) #sheetWork .col-l .drop .small{font-size:10.5px}
-  html:not(.view-desktop) #sheetWork .col-l .tgl .tl{font-size:12px}
-  html:not(.view-desktop) #sheetWork .col-l .statusline{font-size:11.5px}
+  html:not(.view-desktop) #sheetWork .col-l .drop .big{font-size:16.5px}
+  html:not(.view-desktop) #sheetWork .col-l .drop .small{font-size:14px}
+  html:not(.view-desktop) #sheetWork .col-l .tgl .tl{font-size:16.5px}
+  html:not(.view-desktop) #sheetWork .col-l .statusline{font-size:15px}
 }
   html.view-mobile header{flex-wrap:wrap;gap:8px 10px;padding:10px 12px}
   html.view-mobile .logo-mark{width:34px;height:34px;flex:0 0 34px;border-radius:9px}
-  html.view-mobile .logo h1{font-size:17px}
-  html.view-mobile .pill{font-size:11px;padding:5px 9px}
+  html.view-mobile .logo h1{font-size:22px}
+  html.view-mobile .pill{font-size:15px;padding:5px 9px}
   html.view-mobile .pill{order:8;max-width:182px}
   html.view-mobile #keyPillTxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
   html.view-mobile .viewseg{order:9;flex:1 1 0%;min-width:0}
-  html.view-mobile .viewseg button{flex:1;min-height:36px;font-size:12px;padding:5px 4px}
+  html.view-mobile .viewseg button{flex:1;min-height:36px;font-size:16.5px;padding:5px 4px}
   html.view-mobile nav.tabs{overflow-x:auto;padding:10px 10px 0;gap:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   html.view-mobile nav.tabs::-webkit-scrollbar{display:none}
-  html.view-mobile nav.tabs button{min-height:44px;padding:10px 14px;font-size:14px;white-space:nowrap;flex:0 0 auto}
+  html.view-mobile nav.tabs button{min-height:44px;padding:10px 14px;font-size:19px;white-space:nowrap;flex:0 0 auto}
   html.view-mobile main{padding:0 10px 24px}
   html.view-mobile .full{padding:16px 14px}
-  html.view-mobile footer{padding:14px 12px 22px;font-size:12px}
-  html.view-mobile .field label{font-size:14px}
-  html.view-mobile textarea.ta,html.view-mobile input.in,html.view-mobile select.sel{font-size:16px}
-  html.view-mobile .sheet input[type="text"],html.view-mobile .sheet input[type="date"],html.view-mobile .sheet select:not(.sel){font-size:16px;min-height:44px;padding:10px 12px;background:var(--bg);border:1px solid var(--line2);border-radius:var(--rad-s);color:var(--txt);outline:none;color-scheme:dark}
-  html.view-mobile .hint{font-size:12.5px}
-  html.view-mobile .btn{min-height:44px;font-size:14px}
+  html.view-mobile footer{padding:14px 12px 22px;font-size:16.5px}
+  html.view-mobile .field label{font-size:19px}
+  html.view-mobile textarea.ta,html.view-mobile input.in,html.view-mobile select.sel{font-size:22px}
+  html.view-mobile .sheet input[type="text"],html.view-mobile .sheet input[type="date"],html.view-mobile .sheet select:not(.sel){font-size:22px;min-height:44px;padding:10px 12px;background:var(--bg);border:1px solid var(--line2);border-radius:var(--rad-s);color:var(--txt);outline:none;color-scheme:dark}
+  html.view-mobile .hint{font-size:16.5px}
+  html.view-mobile .btn{min-height:44px;font-size:19px}
   html.view-mobile .btn.sm{min-height:44px}
-  html.view-mobile .seg button{min-height:44px;font-size:13.5px;padding:10px 8px}
-  html.view-mobile .niche{font-size:13px;padding:9px 13px;min-height:40px;display:inline-flex;align-items:center}
+  html.view-mobile .seg button{min-height:44px;font-size:17.5px;padding:10px 8px}
+  html.view-mobile .niche{font-size:17.5px;padding:9px 13px;min-height:40px;display:inline-flex;align-items:center}
   html.view-mobile input[type="range"]{height:27px;padding:11px 0;background-clip:content-box}
   html.view-mobile .tgl .tr{width:46px;height:26px;flex:0 0 46px}
   html.view-mobile .tgl .tr::after{width:20px;height:20px}
   html.view-mobile .tgl input:checked + .tr::after{left:23px}
-  html.view-mobile .tgl .tl{font-size:14px}
+  html.view-mobile .tgl .tl{font-size:19px}
   html.view-mobile .drop{padding:22px 12px}
-  html.view-mobile .statusline{font-size:13px}
-  html.view-mobile .kw{font-size:12px;padding:5px 10px}
+  html.view-mobile .statusline{font-size:17.5px}
+  html.view-mobile .kw{font-size:16.5px;padding:5px 10px}
   html.view-mobile .exp-row .btn{flex:1 1 140px}
   html.view-mobile .editorbar .btn{flex:1 1 auto}
   html.view-mobile .editorbar input[type="color"]{width:44px;height:40px}
@@ -427,18 +427,18 @@ footer .r{margin-left:auto}
   html.view-mobile .variantbar{padding:13px}
   html.view-mobile .rcards{grid-template-columns:1fr}
   html.view-mobile .card{padding:15px 14px}
-  html.view-mobile .qc{font-size:14px;gap:9px}
-  html.view-mobile .meta-title{font-size:15.5px}
+  html.view-mobile .qc{font-size:19px;gap:9px}
+  html.view-mobile .meta-title{font-size:20.5px}
   html.view-mobile .lib-grid{grid-template-columns:1fr 1fr;gap:11px}
   html.view-mobile .lib-thumb{height:118px}
   html.view-mobile .lib-acts{flex-wrap:wrap}
   html.view-mobile .lib-acts .btn{flex:1 1 44%}
   html.view-mobile .setlist .srow{flex-wrap:wrap}
   html.view-mobile .set-wrap{max-width:100%}
-  html.view-mobile .guide-sec p,html.view-mobile .guide-sec li{font-size:14.5px}
+  html.view-mobile .guide-sec p,html.view-mobile .guide-sec li{font-size:19px}
   html.view-mobile .modal{padding:18px 16px}
-  html.view-mobile .modal ul.chk{font-size:14px}
-  html.view-mobile .toast{width:calc(100vw - 24px);font-size:14px}
+  html.view-mobile .modal ul.chk{font-size:19px}
+  html.view-mobile .toast{width:calc(100vw - 24px);font-size:19px}
   html.view-mobile .custom-pal .sw{width:30px;height:30px}
   html.view-mobile .custom-pal input[type="color"]{width:44px;height:40px}
   html.view-mobile .sheet > #variantBar{margin:12px 12px 0}
@@ -452,10 +452,10 @@ footer .r{margin-left:auto}
   html.view-mobile #sheetWork .stage-tools{margin-left:0;width:100%;gap:6px}
   html.view-mobile #sheetWork #bgSeg{min-width:0 !important;flex:1 1 auto}
   html.view-mobile #sheetWork #zoomFit{display:none}
-  html.view-mobile #sheetWork .stage-tools .seg button{min-height:30px;font-size:11.5px;padding:5px 4px}
+  html.view-mobile #sheetWork .stage-tools .seg button{min-height:30px;font-size:15px;padding:5px 4px}
   html.view-mobile #sheetWork .zoomctl{padding:3px 6px;gap:5px}
-  html.view-mobile #sheetWork .zoomctl button{width:30px;height:30px;font-size:14px}
-  html.view-mobile #sheetWork .zoomctl output{min-width:36px;font-size:11px}
+  html.view-mobile #sheetWork .zoomctl button{width:30px;height:30px;font-size:19px}
+  html.view-mobile #sheetWork .zoomctl output{min-width:36px;font-size:15px}
   html.view-mobile #sheetWork .stage{flex:1 1 auto;min-height:0;margin:8px 10px 10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03),0 10px 30px rgba(0,0,0,.35)}
   html.view-mobile #sheetWork .stage .holder{padding:10px}
   html.view-mobile #sheetWork .stage .holder svg{max-height:none}
@@ -464,25 +464,25 @@ footer .r{margin-left:auto}
   html.view-mobile #sheetWork .split .half + .half{border-left:0;border-top:1px solid var(--line)}
   html.view-mobile #sheetWork .editorbar{margin:0 10px 10px;padding:9px 10px}
   html.view-mobile #sheetWork .editorbar .btn{min-height:40px}
-  html.view-mobile #sheetWork .col-l h2.sec{font-size:10px}
-  html.view-mobile #sheetWork .col-l .field label{font-size:12px;margin-bottom:5px}
-  html.view-mobile #sheetWork .col-l textarea.ta{font-size:14px;min-height:84px;padding:10px}
-  html.view-mobile #sheetWork .col-l input.in,html.view-mobile #sheetWork .col-l select.sel{font-size:14px;padding:10px}
-  html.view-mobile #sheetWork .col-l .hint{font-size:10.5px;margin-top:4px;line-height:1.4}
-  html.view-mobile #sheetWork .col-l .seg button{min-height:40px;font-size:12px;padding:8px 4px}
-  html.view-mobile #sheetWork .col-l .btn{min-height:44px;font-size:13px;padding:10px 8px}
-  html.view-mobile #sheetWork .col-l .btn.sm{min-height:40px;font-size:12px}
+  html.view-mobile #sheetWork .col-l h2.sec{font-size:14px}
+  html.view-mobile #sheetWork .col-l .field label{font-size:16.5px;margin-bottom:5px}
+  html.view-mobile #sheetWork .col-l textarea.ta{font-size:19px;min-height:84px;padding:10px}
+  html.view-mobile #sheetWork .col-l input.in,html.view-mobile #sheetWork .col-l select.sel{font-size:19px;padding:10px}
+  html.view-mobile #sheetWork .col-l .hint{font-size:14px;margin-top:4px;line-height:1.4}
+  html.view-mobile #sheetWork .col-l .seg button{min-height:40px;font-size:16.5px;padding:8px 4px}
+  html.view-mobile #sheetWork .col-l .btn{min-height:44px;font-size:17.5px;padding:10px 8px}
+  html.view-mobile #sheetWork .col-l .btn.sm{min-height:40px;font-size:16.5px}
   html.view-mobile #sheetWork .col-l .btn.primary.block{position:sticky;bottom:0;z-index:3;box-shadow:0 -8px 18px rgba(8,9,12,.65),0 8px 22px rgba(233,180,76,.22)}
   html.view-mobile #sheetWork .col-l .pal-row{flex-wrap:wrap;row-gap:5px;padding:8px;min-height:0}
-  html.view-mobile #sheetWork .col-l .pal-row .nm{flex:1 1 100%;font-size:12px}
+  html.view-mobile #sheetWork .col-l .pal-row .nm{flex:1 1 100%;font-size:16.5px}
   html.view-mobile #sheetWork .col-l .sw{width:15px;height:15px}
   html.view-mobile #sheetWork .col-l .custom-pal .sw{width:24px;height:24px}
-  html.view-mobile #sheetWork .col-l .niche{font-size:11px;padding:6px 9px;min-height:34px}
+  html.view-mobile #sheetWork .col-l .niche{font-size:15px;padding:6px 9px;min-height:34px}
   html.view-mobile #sheetWork .col-l .drop{padding:14px 8px}
-  html.view-mobile #sheetWork .col-l .drop .big{font-size:12.5px}
-  html.view-mobile #sheetWork .col-l .drop .small{font-size:10.5px}
-  html.view-mobile #sheetWork .col-l .tgl .tl{font-size:12px}
-  html.view-mobile #sheetWork .col-l .statusline{font-size:11.5px}
+  html.view-mobile #sheetWork .col-l .drop .big{font-size:16.5px}
+  html.view-mobile #sheetWork .col-l .drop .small{font-size:14px}
+  html.view-mobile #sheetWork .col-l .tgl .tl{font-size:16.5px}
+  html.view-mobile #sheetWork .col-l .statusline{font-size:15px}
 
 /* ---------- v1.1.2: mockup workspace — prompt under the stage, one-screen create loop (layout only) ---------- */
 #mUnder,#mIconRail{display:none}
@@ -492,25 +492,25 @@ footer .r{margin-left:auto}
 #mUnder[data-tab="trace"] .mfield[data-pane="trace"],
 #mUnder[data-tab="sets"] .mfield[data-pane="sets"],
 #mUnder[data-tab="pattern"] .mfield[data-pane="pattern"]{display:block}
-#mUnder .mfield label{font-size:11px;margin-bottom:4px}
-#mUnder .mfield textarea.ta{min-height:54px;font-size:16px;padding:8px 10px}
+#mUnder .mfield label{font-size:15px;margin-bottom:4px}
+#mUnder .mfield textarea.ta{min-height:54px;font-size:22px;padding:8px 10px}
 #mUnder .mfield .hint{display:none}
 #mUnder .mfield.drop{padding:12px 8px}
 #mQcStrip{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:6px 10px}
-#mQcStrip .mqs-lab{font-size:10.5px;font-weight:750;letter-spacing:1.6px;color:var(--dim);text-transform:uppercase;margin-right:auto;white-space:nowrap}
+#mQcStrip .mqs-lab{font-size:14px;font-weight:750;letter-spacing:1.6px;color:var(--dim);text-transform:uppercase;margin-right:auto;white-space:nowrap}
 #mQcStrip .badge{flex:0 0 auto}
 #mGenBar{display:flex}
-#mGenBar .btn{display:none;width:100%;min-height:46px;font-size:14px;align-items:center;justify-content:center;margin:0 !important}
+#mGenBar .btn{display:none;width:100%;min-height:46px;font-size:19px;align-items:center;justify-content:center;margin:0 !important}
 #mUnder[data-tab="create"] #btnGenerate,
 #mUnder[data-tab="trace"] #btnTrace,
 #mUnder[data-tab="sets"] #btnSetGenerate,
 #mUnder[data-tab="pattern"] #btnPattern{display:flex}
 #mUnder .exp-row{margin-top:0;gap:6px;flex-wrap:nowrap}
-#mUnder .exp-row .btn{flex:1 1 0;min-height:40px;font-size:11.5px;padding:6px 2px;white-space:nowrap}
+#mUnder .exp-row .btn{flex:1 1 0;min-height:40px;font-size:15px;padding:6px 2px;white-space:nowrap}
 #mIconRail{flex-direction:column;align-items:center;gap:8px;padding:10px 4px;border-left:1px solid var(--line);background:linear-gradient(180deg,rgba(233,180,76,.03),transparent 40%),var(--panel)}
 .mrail-btn{appearance:none;width:38px;min-height:44px;border:1px solid var(--line2);background:var(--panel2);color:var(--txt);border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:4px 0}
-.mrail-btn .mi{font-size:15px;line-height:1}
-.mrail-btn .ml{font-size:8px;font-weight:700;letter-spacing:.4px;color:var(--mut)}
+.mrail-btn .mi{font-size:20.5px;line-height:1}
+.mrail-btn .ml{font-size:12.5px;font-weight:700;letter-spacing:.4px;color:var(--mut)}
 .mrail-btn.off{opacity:.38}
 .mrail-btn:active{border-color:var(--gold)}
 #mUnder{gap:6px;padding:0 10px 8px}
@@ -525,10 +525,10 @@ footer .r{margin-left:auto}
   html:not(.view-desktop) #sheetWork .stage{margin:6px 8px 4px}
   html:not(.view-desktop) #sheetWork .stage-head{padding:6px 8px 0;gap:4px}
   html:not(.view-desktop) #sheetWork .stage-tools{gap:4px}
-  html:not(.view-desktop) #sheetWork .stage-tools .seg button{min-height:26px;font-size:10.5px;padding:4px 3px}
+  html:not(.view-desktop) #sheetWork .stage-tools .seg button{min-height:26px;font-size:14px;padding:4px 3px}
   html:not(.view-desktop) #sheetWork .zoomctl{padding:2px 4px;gap:4px}
-  html:not(.view-desktop) #sheetWork .zoomctl button{width:26px;height:26px;font-size:13px}
-  html:not(.view-desktop) #sheetWork .zoomctl output{min-width:32px;font-size:10px}
+  html:not(.view-desktop) #sheetWork .zoomctl button{width:26px;height:26px;font-size:17.5px}
+  html:not(.view-desktop) #sheetWork .zoomctl output{min-width:32px;font-size:14px}
 }
 html.view-mobile #mUnder{display:flex}
 html.view-mobile #mIconRail{display:flex}
@@ -537,25 +537,25 @@ html.view-mobile #sheetWork #mIconRail{grid-column:3;grid-row:1}
 html.view-mobile #sheetWork .stage{margin:6px 8px 4px}
 html.view-mobile #sheetWork .stage-head{padding:6px 8px 0;gap:4px}
 html.view-mobile #sheetWork .stage-tools{gap:4px}
-html.view-mobile #sheetWork .stage-tools .seg button{min-height:26px;font-size:10.5px;padding:4px 3px}
+html.view-mobile #sheetWork .stage-tools .seg button{min-height:26px;font-size:14px;padding:4px 3px}
 html.view-mobile #sheetWork .zoomctl{padding:2px 4px;gap:4px}
-html.view-mobile #sheetWork .zoomctl button{width:26px;height:26px;font-size:13px}
-html.view-mobile #sheetWork .zoomctl output{min-width:32px;font-size:10px}
+html.view-mobile #sheetWork .zoomctl button{width:26px;height:26px;font-size:17.5px}
+html.view-mobile #sheetWork .zoomctl output{min-width:32px;font-size:14px}
 
 /* ---------- v1.1.2: refine bar ---------- */
 .refinebar{display:flex;gap:8px;align-items:center;padding:10px;border:1px solid var(--line2);border-radius:var(--rad);background:var(--panel2)}
 .refinebar .in{flex:1 1 auto;min-width:0}
 .refinebar .btn{flex:0 0 auto}
 #mUnder .refinebar{padding:8px}
-#mUnder .refinebar .in{font-size:14px;min-height:40px}
-#mUnder .refinebar .btn{min-height:40px;font-size:12.5px;padding:6px 10px}
+#mUnder .refinebar .in{font-size:19px;min-height:40px}
+#mUnder .refinebar .btn{min-height:40px;font-size:16.5px;padding:6px 10px}
 
 /* ---------- v1.1.2: full-width prompt dock + premium polish ---------- */
 .mexpand{display:none}
-#mUnder .mexpand{display:block;align-self:flex-end;background:none;border:1px solid var(--line2);color:var(--mut);border-radius:999px;font-size:11px;font-weight:600;padding:4px 11px;cursor:pointer;line-height:1.5}
+#mUnder .mexpand{display:block;align-self:flex-end;background:none;border:1px solid var(--line2);color:var(--mut);border-radius:999px;font-size:15px;font-weight:600;padding:4px 11px;cursor:pointer;line-height:1.5}
 #mUnder .mexpand:active{border-color:var(--gold);color:var(--gold)}
 #mUnder{gap:8px;padding:10px 12px 12px;background:linear-gradient(180deg,rgba(233,180,76,.03),transparent 55%),var(--panel);border-top:1px solid var(--line2);box-shadow:0 -10px 28px rgba(0,0,0,.22)}
-#mUnder .mfield textarea.ta{height:140px;min-height:64px;max-height:230px;resize:vertical;font-size:15px;line-height:1.45;padding:10px 12px;border-radius:12px;background:var(--panel2)}
+#mUnder .mfield textarea.ta{height:140px;min-height:64px;max-height:230px;resize:vertical;font-size:20.5px;line-height:1.45;padding:10px 12px;border-radius:12px;background:var(--panel2)}
 #mUnder .mfield textarea.ta:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,180,76,.16);outline:none}
 #mUnder.prompt-big .mfield textarea.ta{height:204px}
 #mUnder .refinebar{border-radius:12px}
@@ -580,12 +580,12 @@ html.view-mobile #sheetWork .stage{border-radius:14px}
 /* ---------- v1.1.3: mockup-faithful mobile workspace + grouping (layout only) ---------- */
 #mMenuBtn,#mTabName,.mrail-groups,#mDock,#mDetails{display:none}
 .mfly{display:none}
-#autoStyleNote{position:absolute;top:8px;left:8px;z-index:6;background:rgba(10,12,18,.88);border:1px solid var(--line2);color:var(--gold2);font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;pointer-events:none;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#autoStyleNote{position:absolute;top:8px;left:8px;z-index:6;background:rgba(10,12,18,.88);border:1px solid var(--line2);color:var(--gold2);font-size:15px;font-weight:700;padding:4px 10px;border-radius:99px;pointer-events:none;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .guide-in-settings{border-top:1px solid var(--line);margin-top:26px;padding-top:6px;max-width:820px}
 .guide-in-settings h2.sec{margin-bottom:16px}
 /* desktop nesting folds (v1.1.3 clarification: Illustrator grouping on desktop too) */
 .fold-head{cursor:pointer;user-select:none}
-.fold-head::after{content:"▾";float:right;color:var(--dim);font-size:11px}
+.fold-head::after{content:"▾";float:right;color:var(--dim);font-size:15px}
 .closed > .fold-head::after{content:"▸"}
 html:not(.mobi) .closed > .fold-body{display:none}
 #layoutSeg{flex-wrap:wrap}
@@ -594,8 +594,8 @@ html:not(.mobi) .closed > .fold-body{display:none}
 .tpl-card:hover{border-color:var(--gold)}
 .tpl-card.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .tpl-card svg{width:100%;height:auto;display:block;border-radius:5px}
-.tpl-card .nm{display:block;font-size:11px;font-weight:650;margin-top:5px;line-height:1.25;color:var(--txt)}
-.tpl-group-h{grid-column:1/-1;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);margin:8px 0 0}
+.tpl-card .nm{display:block;font-size:15px;font-weight:650;margin-top:5px;line-height:1.25;color:var(--txt)}
+.tpl-group-h{grid-column:1/-1;font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);margin:8px 0 0}
 /* prompt bar + verdict chip */
 #mPromptBar{display:flex;gap:6px;align-items:flex-start}
 #mFields{flex:1 1 auto;min-width:0}
@@ -605,28 +605,28 @@ html:not(.mobi) .closed > .fold-body{display:none}
 #mDock[data-tab="sets"] .mfield[data-pane="sets"],
 #mDock[data-tab="pattern"] .mfield[data-pane="pattern"]{display:block}
 #mFields .mfield label{display:none}
-#mFields .mfield textarea.ta{height:54px;min-height:46px;max-height:110px;resize:vertical;font-size:15px;line-height:1.4;padding:8px 10px;border-radius:11px;background:var(--panel2)}
+#mFields .mfield textarea.ta{height:54px;min-height:46px;max-height:110px;resize:vertical;font-size:20.5px;line-height:1.4;padding:8px 10px;border-radius:11px;background:var(--panel2)}
 #mFields .mfield .hint{display:none}
 #mFields .mfield.drop{padding:10px 6px;border-radius:11px}
-#mFields .mfield.drop .big{font-size:12px}
-#mFields .mfield.drop .small{font-size:10px}
+#mFields .mfield.drop .big{font-size:16.5px}
+#mFields .mfield.drop .small{font-size:14px}
 #mVerdict{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:5px 7px;cursor:pointer;max-width:108px;font-family:var(--font)}
-#mVerdict .badge{margin-left:0;font-size:9.5px;padding:3px 8px;white-space:nowrap}
-#mVerdict .mv-cap{font-size:8.5px;color:var(--dim);font-weight:700;letter-spacing:.4px;white-space:nowrap}
+#mVerdict .badge{margin-left:0;font-size:13px;padding:3px 8px;white-space:nowrap}
+#mVerdict .mv-cap{font-size:13px;color:var(--dim);font-weight:700;letter-spacing:.4px;white-space:nowrap}
 #mGenBar{display:flex}
-#mGenBar .btn{display:none;width:100%;min-height:46px;font-size:14px;align-items:center;justify-content:center;margin:0 !important}
+#mGenBar .btn{display:none;width:100%;min-height:46px;font-size:19px;align-items:center;justify-content:center;margin:0 !important}
 #mDock[data-tab="create"] #btnGenerate,
 #mDock[data-tab="trace"] #btnTrace,
 #mDock[data-tab="sets"] #btnSetGenerate,
 #mDock[data-tab="pattern"] #btnPattern{display:flex}
-#mDock .statusline{display:none;font-size:11px;min-height:14px;line-height:1.35}
+#mDock .statusline{display:none;font-size:15px;min-height:14px;line-height:1.35}
 #mDock[data-tab="create"] .statusline[data-pane="create"],
 #mDock[data-tab="trace"] .statusline[data-pane="trace"],
 #mDock[data-tab="sets"] .statusline[data-pane="sets"],
 #mDock[data-tab="pattern"] .statusline[data-pane="pattern"]{display:block}
 #mDock .refinebar{padding:7px}
-#mDock .refinebar .in{font-size:14px;min-height:40px}
-#mDock .refinebar .btn{min-height:40px;font-size:12.5px;padding:6px 10px}
+#mDock .refinebar .in{font-size:19px;min-height:40px}
+#mDock .refinebar .btn{min-height:40px;font-size:16.5px;padding:6px 10px}
 #mDock .variantbar{padding:10px}
 #mDock .var-grid{grid-template-columns:1fr 1fr;gap:8px}
 /* ---------- mobile (html.mobi = effective mobile, any cause) ---------- */
@@ -636,24 +636,24 @@ html.mobi main{padding:0 8px 18px}
 html.mobi header{flex-wrap:wrap;gap:7px 8px;padding:9px 10px}
 html.mobi .logo{gap:8px;flex:1 1 auto;min-width:0}
 html.mobi .logo-mark{width:32px;height:32px;flex:0 0 32px;border-radius:9px}
-html.mobi .logo h1{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.mobi .logo h1{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html.mobi .logo small{display:none}
 html.mobi .hspace{display:none}
 html.mobi .verstack{order:2;flex:0 0 auto}
-html.mobi .credit{font-size:9px}
-html.mobi .pill{order:3;flex:0 1 auto;max-width:54%;font-size:10.5px;padding:5px 8px;min-width:0}
+html.mobi .credit{font-size:13px}
+html.mobi .pill{order:3;flex:0 1 auto;max-width:54%;font-size:14px;padding:5px 8px;min-width:0}
 html.mobi #keyPillTxt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 html.mobi .viewseg{order:4;flex:1 1 auto;min-width:0;padding:2px}
-html.mobi .viewseg button{flex:1;min-height:30px;font-size:10.5px;padding:4px 3px;white-space:nowrap}
+html.mobi .viewseg button{flex:1;min-height:30px;font-size:14px;padding:4px 3px;white-space:nowrap}
 @media (max-width:352px){
   html.mobi .pill{max-width:100%}
   html.mobi .viewseg{flex:1 1 100%}
 }
-html.mobi #mMenuBtn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--txt);font-size:19px;flex:0 0 42px;cursor:pointer}
-html.mobi #mTabName{display:block;font-size:14px;font-weight:750;color:var(--txt);white-space:nowrap}
+html.mobi #mMenuBtn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:var(--txt);font-size:25px;flex:0 0 42px;cursor:pointer}
+html.mobi #mTabName{display:block;font-size:19px;font-weight:750;color:var(--txt);white-space:nowrap}
 html.mobi nav.tabs{display:flex;align-items:center;gap:8px;padding:8px 10px 0;flex-wrap:wrap;overflow:visible}
 html.mobi nav.tabs button[data-tab]{display:none}
-html.mobi nav.tabs.open button[data-tab]{display:flex;flex:1 1 44%;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);margin-top:6px;padding:8px 6px;font-size:13px}
+html.mobi nav.tabs.open button[data-tab]{display:flex;flex:1 1 44%;align-items:center;justify-content:center;min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);margin-top:6px;padding:8px 6px;font-size:17.5px}
 html.mobi nav.tabs.open button[data-tab].on{border-color:var(--gold);color:var(--gold2);background:var(--panel)}
 html.mobi #sheetWork .grid{display:grid;grid-template-columns:minmax(56px,16vw) minmax(0,1fr) 40px;grid-template-rows:minmax(0,1fr) auto;gap:0;min-height:0}
 html.mobi #sheetWork .col-l{grid-column:1;grid-row:1;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;padding:8px 5px;gap:8px;border-right:1px solid var(--line);border-bottom:none;background:linear-gradient(180deg,rgba(233,180,76,.03),transparent 30%),var(--panel)}
@@ -662,31 +662,31 @@ html.mobi #sheetWork #mIconRail{grid-column:3;grid-row:1}
 html.mobi #sheetWork .col-l h2.sec{display:none}
 html.mobi .mrail-groups{display:flex;flex-direction:column;gap:7px}
 html.mobi .mgroup-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;min-height:46px;padding:5px 1px;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;color:var(--mut);cursor:pointer;font-family:var(--font)}
-html.mobi .mgroup-btn .mi{font-size:15px;line-height:1.1}
-html.mobi .mgroup-btn .ml{font-size:9px;font-weight:700;letter-spacing:.3px}
+html.mobi .mgroup-btn .mi{font-size:20.5px;line-height:1.1}
+html.mobi .mgroup-btn .ml{font-size:13px;font-weight:700;letter-spacing:.3px}
 html.mobi .mgroup-btn.on{border-color:var(--gold);color:var(--gold2)}
 html.mobi .mfly.open{display:block;position:fixed;z-index:95;width:min(272px,calc(100vw - 118px));max-height:66dvh;overflow-y:auto;background:var(--panel);border:1px solid var(--line2);border-radius:13px;box-shadow:var(--shadow);padding:13px 12px}
 html.mobi .mfly .field{margin-bottom:13px}
-html.mobi .mfly .field label{font-size:12px}
-html.mobi .mfly .seg button{min-height:38px;font-size:12px}
-html.mobi .mfly textarea.ta{font-size:14px;min-height:60px}
+html.mobi .mfly .field label{font-size:16.5px}
+html.mobi .mfly .seg button{min-height:38px;font-size:16.5px}
+html.mobi .mfly textarea.ta{font-size:19px;min-height:60px}
 html.mobi .mfly .btn{min-height:40px}
 html.mobi .mfly .pal-row{padding:7px 8px}
-html.mobi .mfly .statusline,html.mobi .mfly .creditline{font-size:11.5px}
+html.mobi .mfly .statusline,html.mobi .mfly .creditline{font-size:15px}
 html.mobi #sheetWork .stage-head{padding:6px 8px 0;gap:5px;flex-wrap:wrap}
-html.mobi #sheetWork .stage-title{font-size:12.5px}
+html.mobi #sheetWork .stage-title{font-size:16.5px}
 html.mobi #sheetWork .stage-title span{display:none}
 html.mobi #sheetWork .stage-tools{margin-left:auto;width:auto;gap:5px;flex-wrap:wrap;min-width:0}
 html.mobi #sheetWork #bgSeg{min-width:0 !important;flex:0 1 auto}
-html.mobi #sheetWork .stage-tools .seg button{min-height:26px;font-size:10.5px;padding:4px 5px}
+html.mobi #sheetWork .stage-tools .seg button{min-height:26px;font-size:14px;padding:4px 5px}
 html.mobi #sheetWork .zoomctl{padding:2px 5px;gap:4px}
-html.mobi #sheetWork .zoomctl button{width:26px;height:26px;font-size:13px}
-html.mobi #sheetWork .zoomctl output{min-width:30px;font-size:10px}
-html.mobi #sheetWork #zoomFit{width:auto;padding:0 6px;font-size:10px;font-weight:700}
+html.mobi #sheetWork .zoomctl button{width:26px;height:26px;font-size:17.5px}
+html.mobi #sheetWork .zoomctl output{min-width:30px;font-size:14px}
+html.mobi #sheetWork #zoomFit{width:auto;padding:0 6px;font-size:14px;font-weight:700}
 html.mobi #sheetWork .stage{flex:1 1 auto;min-height:120px;max-height:clamp(260px,46dvh,460px);margin:6px 8px 8px;border-radius:14px}
 html.mobi #sheetWork .stage .empty{padding:12px 8px}
-html.mobi #sheetWork .stage .empty .big{font-size:13px}
-html.mobi #sheetWork .stage .empty div{font-size:11px;line-height:1.45}
+html.mobi #sheetWork .stage .empty .big{font-size:17.5px}
+html.mobi #sheetWork .stage .empty div{font-size:15px;line-height:1.45}
 html.mobi #sheetWork .stage .holder{padding:8px}
 html.mobi #sheetWork .stage .holder svg{max-height:100%}
 html.mobi #sheetWork .split{grid-template-columns:1fr;height:100%}
@@ -695,15 +695,15 @@ html.mobi #sheetWork .split .half + .half{border-left:0;border-top:1px solid var
 html.mobi #sheetWork .editorbar{margin:0 8px 8px;padding:8px}
 html.mobi #mIconRail{display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 3px;border-left:1px solid var(--line);background:var(--panel);min-width:0}
 html.mobi .mrail-btn{width:34px;min-height:42px;border-radius:9px;padding:3px 0}
-html.mobi .mrail-btn .mi{font-size:14px}
-html.mobi .mrail-btn .ml{font-size:7.5px}
+html.mobi .mrail-btn .mi{font-size:19px}
+html.mobi .mrail-btn .ml{font-size:12.5px}
 html.mobi #mDock{display:flex;flex-direction:column;gap:6px;grid-column:2/-1;grid-row:2;padding:7px 8px 9px;background:linear-gradient(180deg,rgba(233,180,76,.03),transparent 55%),var(--panel);border-top:1px solid var(--line2);min-width:0}
 html.mobi #mDetails.open{display:block;padding:10px 8px 6px}
 html.mobi #mDetails .rcards{grid-template-columns:1fr;gap:10px}
 html.mobi #mDetails .card{margin:0 0 10px;padding:14px}
 html.mobi #mDetails .exp-row .btn{flex:1 1 42%}
 html.mobi .sheet > #variantBar{margin:0}
-html.mobi footer{padding:12px 10px 20px;font-size:11px}
+html.mobi footer{padding:12px 10px 20px;font-size:15px}
 /* ---------- v1.1.4: desktop compact (folded QC no longer stretches) ---------- */
 .rcards{align-items:start}
 html:not(.mobi) #sheetWork .stage{min-height:380px}
@@ -717,11 +717,11 @@ html.mobi header{flex-wrap:nowrap}
 html.mobi #mMenuBtn,html.mobi #mTabName{display:none !important}
 html.mobi nav.tabs{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:8px 8px 2px;gap:6px;scrollbar-width:none}
 html.mobi nav.tabs::-webkit-scrollbar{display:none}
-html.mobi nav.tabs button[data-tab]{display:flex;flex:0 0 auto;align-items:center;min-height:34px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--panel2);font-size:12.5px;margin:0;color:var(--mut)}
+html.mobi nav.tabs button[data-tab]{display:flex;flex:0 0 auto;align-items:center;min-height:34px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--panel2);font-size:16.5px;margin:0;color:var(--mut)}
 html.mobi nav.tabs button[data-tab].on{border-color:var(--gold);color:var(--gold2);background:var(--panel)}
 html.mobi #mChips.show{display:flex;gap:6px;padding:7px 8px 1px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none}
 html.mobi #mChips::-webkit-scrollbar{display:none}
-html.mobi #mChips .mchip{flex:0 0 auto;border:1px solid var(--line2);background:var(--panel2);color:var(--mut);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:650;cursor:pointer;font-family:var(--font);min-height:32px}
+html.mobi #mChips .mchip{flex:0 0 auto;border:1px solid var(--line2);background:var(--panel2);color:var(--mut);border-radius:99px;padding:6px 12px;font-size:16.5px;font-weight:650;cursor:pointer;font-family:var(--font);min-height:32px}
 html.mobi #mChips .mchip.on{border-color:var(--gold);color:#171106;background:linear-gradient(180deg,var(--gold2),var(--gold))}
 html.mobi #sheetWork .grid{grid-template-columns:106px minmax(0,1fr) 40px}
 html.mobi #sheetWork .col-l{padding:8px 6px;gap:9px}
@@ -731,20 +731,20 @@ html.mobi #sheetWork[data-tab="create"] .col-l .mfield[data-pane="create"],
 html.mobi #sheetWork[data-tab="trace"] .col-l .mfield[data-pane="trace"],
 html.mobi #sheetWork[data-tab="sets"] .col-l .mfield[data-pane="sets"],
 html.mobi #sheetWork[data-tab="pattern"] .col-l .mfield[data-pane="pattern"]{display:block}
-html.mobi .col-l #mFields .mfield textarea.ta{height:62px;min-height:52px;max-height:120px;font-size:13.5px;padding:8px;border-radius:10px}
+html.mobi .col-l #mFields .mfield textarea.ta{height:62px;min-height:52px;max-height:120px;font-size:17.5px;padding:8px;border-radius:10px}
 html.mobi .col-l #mFields .mfield.drop{padding:8px 4px;border-radius:10px}
 html.mobi .col-l #mFields .mfield label{display:none}
 html.mobi .mgroup-btn{flex-direction:row;justify-content:flex-start;gap:6px;min-height:40px;padding:6px 8px;border-radius:10px}
-html.mobi .mgroup-btn .mi{font-size:14px}
-html.mobi .mgroup-btn .ml{font-size:10.5px;letter-spacing:.2px}
+html.mobi .mgroup-btn .mi{font-size:19px}
+html.mobi .mgroup-btn .ml{font-size:14px;letter-spacing:.2px}
 html.mobi #mPalDots{display:flex;gap:3px;align-items:center;padding:1px 2px 0;flex-wrap:wrap}
 html.mobi #mPalDots i{width:13px;height:13px;border-radius:4px;border:1px solid rgba(255,255,255,.18);display:block}
 html.mobi #sheetWork #mIconRail{grid-row:1/-1}
 html.mobi #sheetWork #mDock{grid-column:2}
 html.mobi #mPromptBar{align-items:stretch}
 html.mobi #mVerdict{flex-direction:row;align-items:center;justify-content:space-between;width:100%;max-width:none;padding:7px 10px;border-radius:10px}
-html.mobi #mVerdict .mv-cap{font-size:10px;letter-spacing:.6px}
-html.mobi #mVerdict .badge{font-size:10.5px}
+html.mobi #mVerdict .mv-cap{font-size:14px;letter-spacing:.6px}
+html.mobi #mVerdict .badge{font-size:14px}
 html.mobi #sheetWork .stage{max-height:none}
 html.mobi #viewField .viewseg{display:flex}
 html.mobi #mVerdict .mv-cap{order:1}
@@ -755,24 +755,24 @@ html.mobi #sheetWork .grid{grid-template-columns:48px minmax(0,1fr) 40px}
 html.mobi #sheetWork .col-l{padding:7px 4px;gap:6px}
 html.mobi .mrail-groups{gap:6px}
 html.mobi .mgroup-btn{flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:42px;padding:4px 1px;border-radius:9px}
-html.mobi .mgroup-btn .mi{font-size:14px}
-html.mobi .mgroup-btn .ml{font-size:7px;letter-spacing:0;white-space:nowrap}
+html.mobi .mgroup-btn .mi{font-size:19px}
+html.mobi .mgroup-btn .ml{font-size:12.5px;letter-spacing:0;white-space:nowrap}
 html.mobi #mPalDots{gap:2px;padding:1px 1px 0}
 html.mobi #mPalDots i{width:10px;height:10px;border-radius:3px}
 /* dock: prompt wide under the preview, smaller Generate, verdict strip last */
 html.mobi #mDock{gap:5px;padding:6px 8px 8px}
 html.mobi #mPromptBar{gap:0}
-html.mobi #mFields .mfield textarea.ta{height:68px;min-height:56px;max-height:150px;font-size:15px;padding:9px 11px}
-html.mobi #mGenBar .btn{min-height:36px;font-size:13px;padding:7px 10px}
+html.mobi #mFields .mfield textarea.ta{height:68px;min-height:56px;max-height:150px;font-size:20.5px;padding:9px 11px}
+html.mobi #mGenBar .btn{min-height:36px;font-size:17.5px;padding:7px 10px}
 /* one-line preview toolbar: Checker/White/Dark, then the zoom cluster (- 100% +) */
 html.mobi #sheetWork .stage-head{flex-wrap:nowrap;padding:5px 6px 0;gap:4px}
 html.mobi #sheetWork .stage-title{display:none}
 html.mobi #sheetWork .stage-tools{flex-wrap:nowrap;width:100%;margin-left:0;gap:5px}
 html.mobi #sheetWork #bgSeg{min-width:0 !important;flex:0 1 auto}
-html.mobi #sheetWork .stage-tools .seg button{min-height:26px;font-size:10.5px;padding:4px 4px}
+html.mobi #sheetWork .stage-tools .seg button{min-height:26px;font-size:14px;padding:4px 4px}
 html.mobi #sheetWork .zoomctl{flex:0 0 auto;padding:2px 4px;gap:4px}
-html.mobi #sheetWork .zoomctl button{width:26px;height:26px;font-size:13px}
-html.mobi #sheetWork .zoomctl output{min-width:32px;font-size:10px}
+html.mobi #sheetWork .zoomctl button{width:26px;height:26px;font-size:17.5px}
+html.mobi #sheetWork .zoomctl output{min-width:32px;font-size:14px}
 html.mobi #sheetWork #zoomFit{display:none}
 /* ---------- v1.1.14: layout-only rearrangement (Jasim, voice call 2026-12-06) ----------
    Centre column = canvas + prompt + Generate + Refine (bottom). EVERY other
@@ -781,14 +781,14 @@ html.mobi #sheetWork #zoomFit{display:none}
 #mUtil{display:none}
 html.mobi #sheetWork .grid{grid-template-columns:74px minmax(0,1fr)}
 html.mobi #sheetWork .col-l{grid-row:1/-1}
-html.mobi .mgroup-btn .ml{font-size:8px}
+html.mobi .mgroup-btn .ml{font-size:12.5px}
 html.mobi #mUtil{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0}
 html.mobi #mUtil .mgroup-btn{min-height:44px;width:100%}
 html.mobi #mUtil .mgroup-btn.off{opacity:.38;pointer-events:none}
 html.mobi #mUtil .mutil-bottom{margin-top:auto;display:flex;flex-direction:column;gap:6px}
 html.mobi #mUtil #mVerdict{flex-direction:column;align-items:center;width:100%;max-width:none;padding:5px 2px;gap:2px}
-html.mobi #mUtil #mVerdict .mv-cap{font-size:7px;letter-spacing:.2px}
-html.mobi #mUtil #mVerdict .badge{font-size:8px;padding:2px 4px}
+html.mobi #mUtil #mVerdict .mv-cap{font-size:12.5px;letter-spacing:.2px}
+html.mobi #mUtil #mVerdict .badge{font-size:12.5px;padding:2px 4px}
 html.mobi .mfly .editorbar{margin:0}
 #sheetWork .col-l .rcards{grid-template-columns:1fr}
 /* ---------- v1.1.15: Jasim's layout in EVERY view (Desktop included) ----------
@@ -800,22 +800,22 @@ html.mobi .mfly .editorbar{margin:0}
 html.mobi #mUtil .mutil-bottom{margin-top:0}
 /* Save to Library as a full-width bar at the very bottom of the dock */
 html.mobi #mDock #mSaveBtn{flex-direction:row;align-items:center;justify-content:center;gap:8px;min-height:42px;width:100%;border:1px solid var(--line2);background:var(--panel2);border-radius:10px;padding:6px 10px}
-html.mobi #mDock #mSaveBtn .mi{font-size:15px}
-html.mobi #mDock #mSaveBtn .ml{font-size:12px;letter-spacing:.3px;white-space:nowrap}
+html.mobi #mDock #mSaveBtn .mi{font-size:20.5px}
+html.mobi #mDock #mSaveBtn .ml{font-size:16.5px;letter-spacing:.3px;white-space:nowrap}
 html.mobi #mDock #mSaveBtn.off{opacity:.38;pointer-events:none}
 /* Desktop-view chrome on a phone-width screen = the compact chrome */
 html.mobi.view-desktop header,html.mobi.view-desktop nav.tabs,html.mobi.view-desktop main,html.mobi.view-desktop footer{min-width:0}
 html.mobi.view-desktop header{flex-wrap:wrap;gap:8px 10px;padding:10px 12px}
 html.mobi .hactive{margin-left:auto}
 html.mobi.view-desktop .logo-mark{width:34px;height:34px;flex:0 0 34px;border-radius:9px}
-html.mobi.view-desktop .logo h1{font-size:17px}
+html.mobi.view-desktop .logo h1{font-size:22px}
 html.mobi.view-desktop .logo small{display:none}
 html.mobi .viewseg{order:9;flex:1 1 100%;min-width:0}
 html.mobi.view-desktop .viewseg{order:9;flex:1 1 100%;min-width:0}
-html.mobi.view-desktop .viewseg button{flex:1;min-height:36px;font-size:12px;padding:5px 4px}
+html.mobi.view-desktop .viewseg button{flex:1;min-height:36px;font-size:16.5px;padding:5px 4px}
 html.mobi.view-desktop nav.tabs{overflow-x:auto;overflow-y:hidden;padding:10px 10px 0;gap:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 html.mobi.view-desktop nav.tabs::-webkit-scrollbar{display:none}
-html.mobi.view-desktop nav.tabs button{min-height:44px;padding:10px 14px;font-size:14px;white-space:nowrap;flex:0 0 auto}
+html.mobi.view-desktop nav.tabs button{min-height:44px;padding:10px 14px;font-size:19px;white-space:nowrap;flex:0 0 auto}
 html.mobi.view-desktop main{padding:0 10px 24px}
 </style>
 </head>
@@ -1420,7 +1420,7 @@ html.mobi.view-desktop main{padding:0 10px 24px}
               <button id="zoomOut" title="Zoom out">−</button>
               <output id="zoomOutVal">100%</output>
               <button id="zoomIn" title="Zoom in">+</button>
-              <button id="zoomFit" title="Fit" style="width:auto;padding:0 8px;font-size:11px;font-weight:700">FIT</button>
+              <button id="zoomFit" title="Fit" style="width:auto;padding:0 8px;font-size:15px;font-weight:700">FIT</button>
             </div>
           </div>
         </div>
@@ -1439,7 +1439,7 @@ html.mobi.view-desktop main{padding:0 10px 24px}
         </div>
 
         <div class="editorbar hidden" id="editorBar">
-          <div class="gname"><span>Selected group</span><span id="edGroupName" style="display:inline;color:var(--txt);font-size:13px">—</span></div>
+          <div class="gname"><span>Selected group</span><span id="edGroupName" style="display:inline;color:var(--txt);font-size:17.5px">—</span></div>
           <input type="color" id="edColor" value="#e03131" title="New colour for this group">
           <button class="btn sm" id="edRecolour">Recolour group</button>
           <button class="btn sm" id="edDup">Duplicate</button>
@@ -1484,7 +1484,7 @@ html.mobi.view-desktop main{padding:0 10px 24px}
         </div>
 
         <div class="card">
-          <h3 style="font-size:11px;font-weight:750;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:12px">Export — stock-ready files</h3>
+          <h3 style="font-size:15px;font-weight:750;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:12px">Export — stock-ready files</h3>
           <div class="exp-row" style="margin-top:0">
             <button class="btn primary" id="btnSvg" disabled>↓ SVG</button>
             <button class="btn primary" id="btnEps" disabled>↓ EPS</button>
@@ -1615,7 +1615,7 @@ html.mobi.view-desktop main{padding:0 10px 24px}
           <div class="hint">Free plan: 50 generation credits per day. Pro removes the limit — the state is stored only in this browser, no account, no payment handled by the tool.</div>
         </div>
       </div>
-      <div class="sig">VectorForge v1.1.18 · Developed by <b>Jasim</b></div>
+      <div class="sig">VectorForge v1.1.19 · Developed by <b>Jasim</b></div>
     </div>
   </section>
 </main>
@@ -2855,7 +2855,7 @@ if(typeof define === 'function' && define.amd){
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const APP_VERSION="1.1.18";
+const APP_VERSION="1.1.19";
 const state={
   key:"", models:[], model:"", style:"auto", ratio:"1:1",
   palette:null, customColors:["#e9b44c","#2ec4b6","#e63946","#f1fa8c","#22223b"],
@@ -3829,7 +3829,7 @@ function renderMeta(){
     badge.className="badge ready"; badge.textContent="EMBEDDED";
     const tm=findTrademarks(c.title+" "+(c.keywords||[]).join(" "));
     body.innerHTML=`<div class="meta-title">${escapeHtml(c.title)}</div>
-      <div style="font-size:12.5px;margin:2px 0 4px">${escapeHtml(designDescription(c))}</div>
+      <div style="font-size:16.5px;margin:2px 0 4px">${escapeHtml(designDescription(c))}</div>
       <div class="hint" style="margin:2px 0 6px">${c.title.length}/70 chars (Adobe title limit) · first 10 keywords are the weighted set — click any other keyword to promote it into the top 10</div>
       <div class="kw-wrap">${(c.keywords||[]).map((k,i)=>`<span class="kw${i<10?" hot":""}" data-kwi="${i}" title="${i<10?"Weighted keyword #"+(i+1):"Click to promote into the top 10"}" style="cursor:pointer">${escapeHtml(k)}</span>`).join("")}</div>
       ${tm.length?`<div class="hint" style="color:#f0a13c;margin-top:6px">⚠ Trademark/brand words found: ${escapeHtml(tm.join(", "))} — remove them before submitting.</div>`:""}
@@ -7082,28 +7082,28 @@ document.addEventListener("DOMContentLoaded",function(){
    Auto-fix weak and AI Rearrange (Sets mode). */
 
 /* ---- typography: ~+2px on body/label sizes, key labels bold ---- */
-.btn{font-size:15px}
-.seg button{font-size:13.5px}
-.hint{font-size:12.5px}
-.statusline{font-size:14px}
-.card h3{font-size:12.5px}
-input,textarea,select{font-size:14px}
-.stage-title{font-size:15px}
-#stageSub{font-size:12px}
-#setList .srow{font-size:13px}
+.btn{font-size:20.5px}
+.seg button{font-size:17.5px}
+.hint{font-size:16.5px}
+.statusline{font-size:19px}
+.card h3{font-size:16.5px}
+input,textarea,select{font-size:19px}
+.stage-title{font-size:20.5px}
+#stageSub{font-size:16.5px}
+#setList .srow{font-size:17.5px}
 .field>label,.field label{font-weight:700}
-html.mobi .mgroup-btn .ml{font-size:10.5px;font-weight:700}
-html.mobi .mrail-btn .ml{font-size:9.5px;font-weight:700}
-html.mobi #mUtil #mVerdict .mv-cap{font-size:7.5px;font-weight:700;letter-spacing:0}
-html.mobi #mUtil #mVerdict .badge{font-size:9px;padding:2px 3px}
-html.mobi #sheetWork .stage-tools .seg button{font-size:11px;font-weight:700;padding:4px 3px}
-html.mobi #sheetWork .zoomctl output{font-size:10.5px;min-width:31px}
+html.mobi .mgroup-btn .ml{font-size:14px;font-weight:700}
+html.mobi .mrail-btn .ml{font-size:13px;font-weight:700}
+html.mobi #mUtil #mVerdict .mv-cap{font-size:12.5px;font-weight:700;letter-spacing:0}
+html.mobi #mUtil #mVerdict .badge{font-size:13px;padding:2px 3px}
+html.mobi #sheetWork .stage-tools .seg button{font-size:15px;font-weight:700;padding:4px 3px}
+html.mobi #sheetWork .zoomctl output{font-size:14px;min-width:31px}
 html.mobi #sheetWork .zoomctl button{width:24px;height:24px}
-html.mobi #mDock .mgroup-btn .ml{font-size:10.5px}
+html.mobi #mDock .mgroup-btn .ml{font-size:14px}
 html.mobi .sheet .tabs button,html.mobi nav.tabs button{font-weight:700}
 
 /* ---- FIT button: visible in BOTH views (was display:none on mobile) ---- */
-html.mobi #sheetWork #zoomFit{display:inline-flex!important;align-items:center;justify-content:center;font-size:11.5px;padding:0 7px}
+html.mobi #sheetWork #zoomFit{display:inline-flex!important;align-items:center;justify-content:center;font-size:15px;padding:0 7px}
 html.mobi #sheetWork .stage-tools{gap:4px}
 html.mobi #sheetWork .zoomctl{gap:3px;padding:2px 3px}
 
@@ -7111,43 +7111,43 @@ html.mobi #sheetWork .zoomctl{gap:3px;padding:2px 3px}
 #vfCol{display:none}
 html.mobi #vfCol{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;width:100%;padding:2px 0 4px;scrollbar-width:thin}
 .vf-sec{border:1px solid var(--line2);border-radius:10px;background:var(--panel2);padding:6px 4px;display:flex;flex-direction:column;gap:5px}
-.vf-sec-h{font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--gold2);text-transform:uppercase;text-align:center}
-.vf-hint{font-size:9.5px;color:var(--dim);line-height:1.35;text-align:center}
-.vf-name{font-size:10.5px;font-weight:800;color:var(--txt);line-height:1.3;word-break:break-word;text-align:center}
-.vf-pos{font-size:9.5px;color:var(--gold2);font-weight:700;text-align:center}
-.vf-q{font-size:9.5px;color:var(--mut);line-height:1.35;text-align:center}
+.vf-sec-h{font-size:14px;font-weight:800;letter-spacing:.8px;color:var(--gold2);text-transform:uppercase;text-align:center}
+.vf-hint{font-size:13px;color:var(--dim);line-height:1.35;text-align:center}
+.vf-name{font-size:14px;font-weight:800;color:var(--txt);line-height:1.3;word-break:break-word;text-align:center}
+.vf-pos{font-size:13px;color:var(--gold2);font-weight:700;text-align:center}
+.vf-q{font-size:13px;color:var(--mut);line-height:1.35;text-align:center}
 .vf-q b{color:var(--txt)}
-.vf-msg{font-size:9.5px;color:var(--mut);line-height:1.35;text-align:center;min-height:12px}
+.vf-msg{font-size:13px;color:var(--mut);line-height:1.35;text-align:center;min-height:12px}
 .vf-msg.err{color:#ff8f8f}
-.vf-btn{width:100%;min-height:34px;border:1px solid var(--line2);background:var(--panel3);color:var(--txt);border-radius:8px;font-size:10.5px;font-weight:700;padding:4px 2px;cursor:pointer;line-height:1.25}
+.vf-btn{width:100%;min-height:34px;border:1px solid var(--line2);background:var(--panel3);color:var(--txt);border-radius:8px;font-size:14px;font-weight:700;padding:4px 2px;cursor:pointer;line-height:1.25}
 .vf-btn:active{border-color:var(--gold)}
 .vf-btn[disabled]{opacity:.45;pointer-events:none}
-.vf-btn.vf-big{min-height:42px;font-size:11px}
+.vf-btn.vf-big{min-height:42px;font-size:15px}
 .vf-btn.vf-danger{color:#ff9c9c}
 .vf-btn.vf-on{border-color:var(--gold);color:var(--gold2)}
 .vf-row2{display:flex;gap:4px}
 .vf-row2 .vf-btn{flex:1 1 0;min-width:0}
 .vf-stack{display:flex;flex-direction:column;gap:5px}
-.vf-sec input[type="text"]{width:100%;font-size:11px;padding:6px 4px;background:var(--panel);border:1px solid var(--line);border-radius:7px;color:var(--txt);min-height:32px}
+.vf-sec input[type="text"]{width:100%;font-size:15px;padding:6px 4px;background:var(--panel);border:1px solid var(--line);border-radius:7px;color:var(--txt);min-height:32px}
 .vf-sec input[type="color"]{width:100%;height:30px;padding:0;border:1px solid var(--line2);border-radius:7px;background:var(--panel);cursor:pointer}
 .vf-sw{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
 .vf-sw button{width:15px;height:15px;border-radius:4px;border:1px solid var(--line2);padding:0;cursor:pointer;flex:0 0 auto}
 .vf-setonly{display:flex;flex-direction:column;gap:5px}
-#vfTplBtn .vf-tpl-name{display:block;font-size:8.5px;color:var(--gold2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vfTplBtn .vf-tpl-name{display:block;font-size:13px;color:var(--gold2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ---- templates overlay: floats IN FRONT over the canvas, page never scrolls ---- */
 #vfTplOverlay{position:fixed;inset:0;z-index:400;background:rgba(4,5,8,.62);display:flex;align-items:center;justify-content:center;padding:14px}
 #vfTplOverlay[hidden]{display:none}
 .vf-tpl-panel{background:var(--panel);border:1px solid var(--line2);border-radius:16px;width:min(94vw,580px);max-height:88dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .vf-tpl-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
-.vf-tpl-head b{font-size:15px;color:var(--txt)}
-.vf-tpl-head span{font-size:11px;color:var(--dim);display:block}
-#vfTplClose{width:36px;height:36px;border-radius:9px;border:1px solid var(--line2);background:var(--panel3);color:var(--txt);font-size:15px;cursor:pointer;flex:0 0 auto}
+.vf-tpl-head b{font-size:20.5px;color:var(--txt)}
+.vf-tpl-head span{font-size:15px;color:var(--dim);display:block}
+#vfTplClose{width:36px;height:36px;border-radius:9px;border:1px solid var(--line2);background:var(--panel3);color:var(--txt);font-size:20.5px;cursor:pointer;flex:0 0 auto}
 .vf-tpl-grid{overflow-y:auto;padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:9px}
-.vf-tpl-gh{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold2);margin-top:4px}
+.vf-tpl-gh{grid-column:1/-1;font-size:15px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold2);margin-top:4px}
 .vf-tpl-grid .tpl-card{display:flex;flex-direction:column;gap:5px;align-items:stretch;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;color:var(--mut)}
 .vf-tpl-grid .tpl-card svg{width:100%;height:auto;border-radius:6px;display:block}
-.vf-tpl-grid .tpl-card .nm{font-size:10.5px;font-weight:700;line-height:1.25;text-align:center}
+.vf-tpl-grid .tpl-card .nm{font-size:14px;font-weight:700;line-height:1.25;text-align:center}
 .vf-tpl-grid .tpl-card.on{border-color:var(--gold);color:var(--gold2)}
 
 </style>
@@ -7776,44 +7776,44 @@ else { vfBuildUI(); vfFitSoon(); }
    badge/caption may wrap to two lines instead of clipping sideways in the
    narrow left column. */
 html.mobi .mgroup-btn{min-height:52px}
-html.mobi .mgroup-btn .mi{font-size:17px}
-html.mobi .mgroup-btn .ml{font-size:11px;letter-spacing:.2px}
-html.mobi .mrail-btn .ml{font-size:9.5px}
-#vfCol .vf-sec-h{font-size:12.5px}
-#vfCol .vf-btn{font-size:12px;padding:7px 3px}
-#vfCol .vf-btn.vf-big{font-size:13px;padding:9px 4px}
-#vfCol .vf-hint{font-size:11.5px;line-height:1.45}
-#vfCol .vf-name{font-size:12.5px}
-#vfCol .vf-pos{font-size:11px}
-#vfCol .vf-q{font-size:11.5px;line-height:1.45}
-#vfCol .vf-msg{font-size:11.5px;line-height:1.45}
-#vfCol .vf-tpl-name{font-size:10.5px}
-#vfCol input[type="text"]{font-size:12.5px;padding:8px 7px}
-html.mobi #mUtil #mVerdict .mv-cap{font-size:9px;white-space:normal;text-align:center;line-height:1.3}
-html.mobi #mUtil #mVerdict .badge{font-size:10.5px;white-space:normal;text-align:center;line-height:1.25;padding:3px 4px}
-html.mobi #sheetWork .stage-tools .seg button{font-size:12px;min-height:30px;padding:5px 6px}
-html.mobi #sheetWork .zoomctl output{font-size:11.5px;min-width:38px}
-html.mobi #sheetWork #zoomFit{font-size:11.5px}
-html.mobi #sheetWork .stage-title{font-size:13.5px}
-html.mobi nav.tabs.open button[data-tab]{font-size:14px}
-html.mobi .mchip{font-size:12.5px;padding:7px 10px}
-html.mobi .field label{font-size:13.5px}
-.statusline{font-size:15px;line-height:1.45}
-.hint{font-size:13.5px}
-.srow{font-size:14px;padding:9px 10px}
-.toast{font-size:15px;line-height:1.45}
-.tpl-card .nm{font-size:14px}
-.vf-tpl-grid .tpl-card .nm{font-size:12px;line-height:1.3}
-.lib-name{font-size:14.5px}
-.lib-sub{font-size:12px}
+html.mobi .mgroup-btn .mi{font-size:22px}
+html.mobi .mgroup-btn .ml{font-size:15px;letter-spacing:.2px}
+html.mobi .mrail-btn .ml{font-size:13px}
+#vfCol .vf-sec-h{font-size:16.5px}
+#vfCol .vf-btn{font-size:16.5px;padding:7px 3px}
+#vfCol .vf-btn.vf-big{font-size:17.5px;padding:9px 4px}
+#vfCol .vf-hint{font-size:15px;line-height:1.45}
+#vfCol .vf-name{font-size:16.5px}
+#vfCol .vf-pos{font-size:15px}
+#vfCol .vf-q{font-size:15px;line-height:1.45}
+#vfCol .vf-msg{font-size:15px;line-height:1.45}
+#vfCol .vf-tpl-name{font-size:14px}
+#vfCol input[type="text"]{font-size:16.5px;padding:8px 7px}
+html.mobi #mUtil #mVerdict .mv-cap{font-size:13px;white-space:normal;text-align:center;line-height:1.3}
+html.mobi #mUtil #mVerdict .badge{font-size:14px;white-space:normal;text-align:center;line-height:1.25;padding:3px 4px}
+html.mobi #sheetWork .stage-tools .seg button{font-size:16.5px;min-height:30px;padding:5px 6px}
+html.mobi #sheetWork .zoomctl output{font-size:15px;min-width:38px}
+html.mobi #sheetWork #zoomFit{font-size:15px}
+html.mobi #sheetWork .stage-title{font-size:17.5px}
+html.mobi nav.tabs.open button[data-tab]{font-size:19px}
+html.mobi .mchip{font-size:16.5px;padding:7px 10px}
+html.mobi .field label{font-size:17.5px}
+.statusline{font-size:20.5px;line-height:1.45}
+.hint{font-size:17.5px}
+.srow{font-size:19px;padding:9px 10px}
+.toast{font-size:20.5px;line-height:1.45}
+.tpl-card .nm{font-size:19px}
+.vf-tpl-grid .tpl-card .nm{font-size:16.5px;line-height:1.3}
+.lib-name{font-size:19px}
+.lib-sub{font-size:16.5px}
 /* finger-drag: a drag that starts on artwork must not scroll the page */
 #stageHolder svg > g{touch-action:none}
-#mDock .statusline{font-size:14.5px}
-#setList .srow{font-size:14px}
-html.view-mobile .toast{font-size:15px}
-html.mobi .toast{font-size:15px}
-html:not(.view-desktop) .hint{font-size:13.5px}
-html.view-mobile .hint{font-size:13.5px}
+#mDock .statusline{font-size:19px}
+#setList .srow{font-size:19px}
+html.view-mobile .toast{font-size:20.5px}
+html.mobi .toast{font-size:20.5px}
+html:not(.view-desktop) .hint{font-size:17.5px}
+html.view-mobile .hint{font-size:17.5px}
 
 </style>
 <script>
@@ -7835,7 +7835,8 @@ html.view-mobile .hint{font-size:13.5px}
       (or mouse) to a new position. The move is real geometry, goes
       through the same commit funnel as the Move buttons, is covered
       by Undo, re-runs QC and is carried into exports. On an applied
-      template sheet, dragging is refused with an explanation (the
+      template sheet, dragging edits the sheet's own groups (v1.1.19: free
+      whole-canvas drag everywhere; the old refusal text below is history) (the
       layout engine owns icon positions there). */
 (function(){
 "use strict";
@@ -8127,8 +8128,37 @@ function swapRearrangeBtn(){
   cl.addEventListener("click",function(){ rearrange117(); });
 }
 
-/* ---------------- finger-drag repositioning ---------------- */
+/* ---------------- finger-drag repositioning ----------------
+   v1.1.19 FREE DRAG: Jasim's phone test of v1.1.17/18 — "একটু সরতেছে আর
+   সরতেছে না" (moves a little, then stops). Causes found: (a) the drag held
+   a reference to the live <g> captured at pointerdown, but selecting the
+   part re-renders the stage, detaching that node — every later
+   setAttribute landed on a detached element; (b) no pointer capture, so
+   touch gestures could be stolen mid-drag; (c) touch-action was only set
+   on direct <g> children of one holder. Fixes: pointer capture on the
+   stage, the live group is RE-RESOLVED by id on every move, positions are
+   converted through getScreenCTM (exact under zoom / letterboxing), and
+   the delta is clamped only so the part's centre stays inside the
+   artwork — it can travel the WHOLE canvas. Dragging inside an applied
+   template sheet is allowed (Jasim's order): the sheet's own group is
+   translated; re-applying a template later resets the layout, as
+   expected. One snapshot per completed drag = one Undo step; a plain
+   tap (below the move threshold) changes nothing. */
 var drag=null;
+function dragSvgPoint(svg,cx,cy){
+  try{ var m=svg.getScreenCTM(); if(!m) return null; var p=new DOMPoint(cx,cy).matrixTransform(m.inverse()); return {x:p.x,y:p.y}; }catch(e){ return null; }
+}
+function dragFindGroup(svg,id){
+  if(!svg||!id) return null;
+  var list=svg.querySelectorAll("g[id]");
+  for(var i=0;i<list.length;i++){ if(list[i].getAttribute("id")===id&&list[i].parentNode===svg) return list[i]; }
+  return null;
+}
+function dragTopGroup(t,svg){
+  var g=t&&t.closest?t.closest("g[id]"):null;
+  while(g&&g.parentNode&&g.parentNode.tagName==="g") g=g.parentNode;
+  return (g&&g.parentNode===svg)?g:null;
+}
 function dragStart(e){
   if(e.button!==undefined&&e.button!==0) return;
   var c=cur(); if(!c||state.busy) return;
@@ -8136,19 +8166,13 @@ function dragStart(e){
   var split=document.getElementById("stageSplit");
   if(split&&!split.classList.contains("hidden")) return;
   var svg=stageSVGEl(); if(!svg) return;
-  var g=e.target&&e.target.closest?e.target.closest("g[id]"):null;
-  if(!g||g.parentNode!==svg) return;
-  var id=g.getAttribute("id");
+  var g0=dragTopGroup(e.target,svg); if(!g0) return;
+  var id=g0.getAttribute("id");
+  var templated=false;
   if(isSet(c)){
-    if(layoutOf(c)!=="plain"){
-      drag={templated:true,id:id,sx:e.clientX,sy:e.clientY,noted:false};
-      window.addEventListener("pointermove",dragMove,true);
-      window.addEventListener("pointerup",dragEnd,true);
-      window.addEventListener("pointercancel",dragEnd,true);
-      return;
-    }
     var ok=false; (c.setInfo.items||[]).forEach(function(it){ if(it.id===id) ok=true; });
     if(!ok) return;
+    templated=layoutOf(c)!=="plain";
   }else{
     if(c.source==="pattern") return;
     var found=false;
@@ -8158,51 +8182,93 @@ function dragStart(e){
     }catch(err){}
     if(!found) return;
   }
+  var p0=dragSvgPoint(svg,e.clientX,e.clientY); if(!p0) return;
   if(state.selGroup!==id&&typeof selectGroup==="function") selectGroup(id);
-  drag={id:id,g:g,svg:svg,sx:e.clientX,sy:e.clientY,dx:0,dy:0,moved:false,templated:false,origT:g.getAttribute("transform")||""};
+  var live=dragFindGroup(svg,id)||g0;
+  var rect=live.getBoundingClientRect();
+  var pa=dragSvgPoint(svg,rect.left,rect.top), pb=dragSvgPoint(svg,rect.right,rect.bottom);
+  var vb=svg.viewBox.baseVal;
+  drag={id:id,svg:svg,sx:p0.x,sy:p0.y,dx:0,dy:0,moved:false,templated:templated,
+    pointerId:(e.pointerId!==undefined?e.pointerId:null),
+    origT:live.getAttribute("transform")||"",
+    cx0:(pa&&pb)?(Math.min(pa.x,pb.x)+Math.max(pa.x,pb.x))/2:null,
+    cy0:(pa&&pb)?(Math.min(pa.y,pb.y)+Math.max(pa.y,pb.y))/2:null,
+    vbx:vb?vb.x:0, vby:vb?vb.y:0, vbw:vb?vb.width:0, vbh:vb?vb.height:0};
+  var stageEl=document.getElementById("stage");
+  try{ if(stageEl&&drag.pointerId!==null) stageEl.setPointerCapture(drag.pointerId); }catch(err){}
   window.addEventListener("pointermove",dragMove,true);
   window.addEventListener("pointerup",dragEnd,true);
   window.addEventListener("pointercancel",dragEnd,true);
+  if(e.cancelable) e.preventDefault();
 }
 function dragMove(e){
   if(!drag) return;
-  if(drag.templated){
-    if(!drag.noted&&Math.hypot(e.clientX-(drag.sx||e.clientX),e.clientY-(drag.sy||e.clientY))>0){ drag.noted=true; toast("Template is applied — switch to Plain grid to drag icons freely"); }
-    return;
+  if(drag.pointerId!==null&&e.pointerId!==undefined&&e.pointerId!==drag.pointerId) return;
+  var svg=stageSVGEl(); if(!svg) return;
+  var p=dragSvgPoint(svg,e.clientX,e.clientY); if(!p) return;
+  var dx=p.x-drag.sx, dy=p.y-drag.sy;
+  if(!drag.moved){
+    var rect=svg.getBoundingClientRect(), vb=svg.viewBox.baseVal;
+    var thr=(vb&&rect.width)?7*(vb.width/rect.width):7;
+    if(Math.hypot(dx,dy)<thr) return;
+    drag.moved=true;
   }
-  var px=e.clientX-drag.sx, py=e.clientY-drag.sy;
-  if(!drag.moved&&Math.hypot(px,py)<7) return;
-  drag.moved=true;
-  var vb=drag.svg.viewBox.baseVal, rect=drag.svg.getBoundingClientRect();
-  if(!vb||!vb.width||!rect.width) return;
-  drag.dx=Math.round(px*(vb.width/rect.width));
-  drag.dy=Math.round(py*(vb.height/Math.max(1,rect.height)));
-  drag.g.setAttribute("transform","translate("+drag.dx+" "+drag.dy+")"+(drag.origT?(" "+drag.origT):""));
+  if(drag.cx0!==null&&drag.vbw>0){
+    dx=Math.max(drag.vbx-drag.cx0, Math.min(drag.vbx+drag.vbw-drag.cx0, dx));
+    dy=Math.max(drag.vby-drag.cy0, Math.min(drag.vby+drag.vbh-drag.cy0, dy));
+  }
+  drag.dx=Math.round(dx*10)/10; drag.dy=Math.round(dy*10)/10;
+  var g=dragFindGroup(svg,drag.id);
+  if(g) g.setAttribute("transform","translate("+drag.dx+" "+drag.dy+")"+(drag.origT?(" "+drag.origT):""));
+  if(e.cancelable) e.preventDefault();
 }
-function dragEnd(){
+function dragEnd(e){
   if(!drag) return;
+  if(drag.pointerId!==null&&e&&e.pointerId!==undefined&&e.pointerId!==drag.pointerId) return;
   var d=drag; drag=null;
   window.removeEventListener("pointermove",dragMove,true);
   window.removeEventListener("pointerup",dragEnd,true);
   window.removeEventListener("pointercancel",dragEnd,true);
-  if(!d.moved||d.templated) return;
-  if(d.origT) d.g.setAttribute("transform",d.origT); else d.g.removeAttribute("transform");
+  var stageEl=document.getElementById("stage");
+  try{ if(stageEl&&d.pointerId!==null) stageEl.releasePointerCapture(d.pointerId); }catch(err){}
+  if(!d.moved) return; /* plain tap: selection only — no shift, no undo step */
+  var svg=stageSVGEl();
+  var g=dragFindGroup(svg,d.id);
+  if(g){ if(d.origT) g.setAttribute("transform",d.origT); else g.removeAttribute("transform"); }
   var c=cur(); if(!c) return;
+  var dx=Math.round(d.dx), dy=Math.round(d.dy);
+  if(!dx&&!dy) return;
   snapshot117();
-  if(isSet(c)){
+  if(isSet(c)&&d.templated){
+    /* edit the composed sheet itself: translate the icon's group inside
+       the sheet document and commit it in preserve mode, so no later
+       render/export pass can snap it back. The plain original is left
+       untouched — re-applying a template resets the layout (expected). */
+    var doc=parseSvg(c.svg), root=doc.querySelector("svg"); if(!root) return;
+    var g2=null;
+    Array.prototype.forEach.call(root.children,function(ch){ if(ch.getAttribute&&ch.getAttribute("id")===d.id) g2=ch; });
+    if(!g2) return;
+    translateGroup(doc,g2,dx,dy);
+    var proc=processSVG(new XMLSerializer().serializeToString(doc),{preserve:true});
+    if(!proc.ok) return;
+    var svgOut=c.title?embedMeta(proc.svg,c.title,c.keywords,designDescription(c)):proc.svg;
+    setCurrent({...c,svg:svgOut,stats:proc.stats});
+    state.selGroup=d.id;
+    if(typeof setStatus==="function") setStatus("#setStatus","Moved "+subjectOf(d.id)+" on the sheet — Undo is in the Edit section");
+  }else if(isSet(c)){
     var cfg=cfgOf(c);
-    var doc=parseSvg(plainSvg(c)), root=doc.querySelector("svg");
-    var groups=itemGroups(root,cfg), g=null;
-    groups.forEach(function(gg){ if(gg.getAttribute("id")===d.id) g=gg; });
-    if(!g) return;
-    translateGroup(doc,g,d.dx,d.dy);
-    commitSet(new XMLSerializer().serializeToString(doc),cfg,d.id);
+    var docp=parseSvg(plainSvg(c)), rootp=docp.querySelector("svg");
+    var groups=itemGroups(rootp,cfg), gp=null;
+    groups.forEach(function(gg){ if(gg.getAttribute("id")===d.id) gp=gg; });
+    if(!gp) return;
+    translateGroup(docp,gp,dx,dy);
+    commitSet(new XMLSerializer().serializeToString(docp),cfg,d.id);
     if(typeof setStatus==="function") setStatus("#setStatus","Moved "+subjectOf(d.id)+" — Undo is in the Edit section");
   }else{
-    var doc2=parseSvg(c.svg), root2=doc2.querySelector("svg"), g2=null;
-    Array.prototype.forEach.call(root2.children,function(ch){ if(ch.getAttribute&&ch.getAttribute("id")===d.id) g2=ch; });
-    if(!g2) return;
-    translateGroup(doc2,g2,d.dx,d.dy);
+    var doc2=parseSvg(c.svg), root2=doc2.querySelector("svg"), g3=null;
+    Array.prototype.forEach.call(root2.children,function(ch){ if(ch.getAttribute&&ch.getAttribute("id")===d.id) g3=ch; });
+    if(!g3) return;
+    translateGroup(doc2,g3,dx,dy);
     refreshCurrent(new XMLSerializer().serializeToString(doc2));
     state.selGroup=d.id;
     toast("Moved "+d.id);
@@ -8260,7 +8326,7 @@ else setTimeout(compactGrid,350);
 </script>
 
 <style id="vf118style">
-/* ================= v1.1.18: full-viewport app shell (layout only) =================
+/* ================= v1.1.19: full-viewport app shell (layout only) =================
    Jasim's phone screenshots of v1.1.17 (empty Create state, tall screen):
    the whole UI sat in the top ~35% of the screen and the remaining ~60%
    was black page void \u2014 the v1.1.16/17 "stage hugs the artwork" sizing
@@ -8283,5 +8349,99 @@ html.mobi #sheetWork .grid{flex:1 1 auto;height:auto!important;min-height:0!impo
 html.mobi #sheetWork .stage{flex:1 1 auto!important;height:auto!important;min-height:0!important;max-height:none!important;margin-bottom:0}
 html.mobi #mDetails{flex:0 0 auto;max-height:62%;overflow-y:auto}
 </style>
+<style id="vf119-fixes">
+/* ================= v1.1.19 fixes (typography trims + Save + Back) ================= */
+/* left rail a little wider so the bigger labels never clip; stage stays dominant */
+html.mobi #sheetWork .grid{grid-template-columns:94px minmax(0,1fr)}
+/* Fix A: guaranteed bottom margin incl. the Android nav safe-area */
+html.mobi main{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+/* mobile logo: 19px shows the wordmark instead of "V..." */
+html.mobi .logo h1{font-size:19px}
+/* rail group labels fit the widened rail */
+html.mobi .mgroup-btn .ml{font-size:14px}
+#mUtil .mgroup-btn .ml{font-size:14px}
+/* Edit column: slightly trimmed so every button fits its line(s) — still
+   well above the v1.1.18 sizes (12/13px) */
+#vfCol .vf-sec-h{font-size:15.5px}
+#vfCol .vf-btn{font-size:15px}
+#vfCol .vf-btn.vf-big{font-size:14.5px;line-height:1.3}
+#vfCol .vf-hint{font-size:13.5px;line-height:1.4}
+#vfCol .vf-name{font-size:15.5px}
+#vfCol .vf-pos{font-size:14px}
+#vfCol .vf-q{font-size:14px;line-height:1.4}
+#vfCol .vf-msg{font-size:14px;line-height:1.4}
+#vfCol input[type="text"]{font-size:15px}
+/* Fix C: the whole artwork surface is drag-owned — no scroll/pan stealing */
+#stageHolder svg,#stageHolder svg *,#splitHolder svg,#splitHolder svg *{touch-action:none}
+/* Fix A: Save is a clear, legible button even before anything can be saved */
+html.mobi #mDock #mSaveBtn{border:1px solid var(--gold);background:var(--panel3);color:var(--txt)}
+html.mobi #mDock #mSaveBtn .ml{font-weight:700}
+html.mobi #mDock #mSaveBtn.off{opacity:.62}
+html.mobi #mSaveBtn.off{opacity:.62}
+#btnSaveLib:disabled{opacity:.62}
+#btnSaveLib:not(:disabled){border-color:var(--gold);color:var(--gold2);font-weight:700}
+/* Fix B: obvious Back / Close controls */
+.vf-back-btn{display:inline-flex;align-items:center;gap:7px;background:var(--panel3);border:1px solid var(--gold);color:var(--gold2);font-size:16.5px;font-weight:700;border-radius:10px;padding:9px 15px;min-height:44px;cursor:pointer;margin:0 0 14px;font-family:var(--font)}
+#vfTplClose{width:auto;height:auto;min-height:42px;padding:8px 14px;font-size:16.5px;font-weight:700;border-radius:9px}
+.vf-fly-close{display:block;width:100%;margin-top:12px;background:var(--panel3);border:1px solid var(--line2);color:var(--txt);font-size:16.5px;font-weight:700;border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer;font-family:var(--font)}
+#vfCol .vf-tpl-name{display:block;white-space:normal;font-size:13px;line-height:1.3;margin-top:2px}
+/* mobile arrangement: the view toggle takes its own header row (same as the
+   desktop arrangement Jasim uses) so the logo wordmark is never crushed */
+html.mobi.view-mobile header{flex-wrap:wrap}
+html.mobi.view-mobile header #viewSeg{flex:1 1 100%;order:5;margin-top:2px}
+/* Fix A (extra): a little more air under the dock's last row */
+html.mobi #mDock{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+.vf-edit-close{display:block;width:100%;margin:0 0 8px;background:var(--panel3);border:1px solid var(--line2);color:var(--txt);font-size:14.5px;font-weight:700;border-radius:8px;padding:7px 9px;cursor:pointer;font-family:var(--font)}
+</style>
+<script>
+/* ================= v1.1.19 Fix B: a visible way back everywhere ==============
+   Settings and Library sheets get a labelled "Back to Create" button;
+   every flyout panel (Style / Palette / More / Edit ...) gets a labelled
+   Close button; the Templates overlay close becomes a labelled button;
+   the Edit panel state gets a Close that runs the app's own closeEditor. */
+(function(){
+"use strict";
+function addSheetBacks(){
+  ["sheetSettings","sheetLibrary"].forEach(function(id){
+    var sh=document.getElementById(id); if(!sh) return;
+    var full=sh.querySelector(".full"); if(!full||full.querySelector(".vf-back-btn")) return;
+    var b=document.createElement("button"); b.type="button"; b.className="vf-back-btn";
+    b.textContent="← Back to Create";
+    b.addEventListener("click",function(){ if(typeof switchTab==="function") switchTab("create"); });
+    full.insertBefore(b,full.firstChild);
+  });
+}
+function closeFlyoutsReplica(){
+  document.querySelectorAll(".mfly.open").forEach(function(f){ f.classList.remove("open"); });
+  document.querySelectorAll(".mgroup-btn.on").forEach(function(b){ b.classList.remove("on"); });
+}
+function decorateFly(fly){
+  if(!fly||fly.querySelector(".vf-fly-close")) return;
+  var b=document.createElement("button"); b.type="button"; b.className="vf-fly-close"; b.textContent="✕ Close";
+  b.addEventListener("click",function(ev){ ev.stopPropagation(); closeFlyoutsReplica(); });
+  fly.appendChild(b);
+}
+function decorateTpl(){
+  var c=document.getElementById("vfTplClose");
+  if(c&&c.textContent.indexOf("Close")<0) c.textContent="✕ Close";
+}
+function decorateEditBody(){
+  var body=document.getElementById("vfEditBody");
+  if(!body||body.querySelector(".vf-edit-close")) return;
+  var b=document.createElement("button"); b.type="button"; b.className="vf-edit-close"; b.textContent="✕ Close editor";
+  b.addEventListener("click",function(){ if(typeof closeEditor==="function") closeEditor(); });
+  body.insertBefore(b,body.firstChild);
+}
+var scanning=false;
+function scan(){
+  if(scanning) return; scanning=true;
+  try{ addSheetBacks(); document.querySelectorAll(".mfly").forEach(decorateFly); decorateTpl(); decorateEditBody(); }
+  catch(e){}
+  scanning=false;
+}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",scan); else scan();
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
