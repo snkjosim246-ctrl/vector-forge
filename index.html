@@ -1615,7 +1615,7 @@ html.mobi.view-desktop main{padding:0 10px 24px}
           <div class="hint">Free plan: 50 generation credits per day. Pro removes the limit — the state is stored only in this browser, no account, no payment handled by the tool.</div>
         </div>
       </div>
-      <div class="sig">VectorForge v1.1.15 · Developed by <b>Jasim</b></div>
+      <div class="sig">VectorForge v1.1.16 · Developed by <b>Jasim</b></div>
     </div>
   </section>
 </main>
@@ -2855,7 +2855,7 @@ if(typeof define === 'function' && define.amd){
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const APP_VERSION="1.1.15";
+const APP_VERSION="1.1.16";
 const state={
   key:"", models:[], model:"", style:"auto", ratio:"1:1",
   palette:null, customColors:["#e9b44c","#2ec4b6","#e63946","#f1fa8c","#22223b"],
@@ -7071,5 +7071,703 @@ document.addEventListener("DOMContentLoaded",function(){
 })();
 </script>
 
+
+<style id="vf116style">
+/* ================= v1.1.16: preview fit + readability + left-column tools =================
+   Preview fit: the stage box now hugs the fitted artwork (JS sets the stage
+   height from the artwork's aspect) — no more tall empty bands around a
+   landscape sheet. Typography: UI text raised ~+2px across the app, key
+   labels bold. Left column: the free space under Edit/QC now holds an
+   always-visible Edit section, a Templates button (overlay gallery),
+   Auto-fix weak and AI Rearrange (Sets mode). */
+
+/* ---- typography: ~+2px on body/label sizes, key labels bold ---- */
+.btn{font-size:15px}
+.seg button{font-size:13.5px}
+.hint{font-size:12.5px}
+.statusline{font-size:14px}
+.card h3{font-size:12.5px}
+input,textarea,select{font-size:14px}
+.stage-title{font-size:15px}
+#stageSub{font-size:12px}
+#setList .srow{font-size:13px}
+.field>label,.field label{font-weight:700}
+html.mobi .mgroup-btn .ml{font-size:10.5px;font-weight:700}
+html.mobi .mrail-btn .ml{font-size:9.5px;font-weight:700}
+html.mobi #mUtil #mVerdict .mv-cap{font-size:7.5px;font-weight:700;letter-spacing:0}
+html.mobi #mUtil #mVerdict .badge{font-size:9px;padding:2px 3px}
+html.mobi #sheetWork .stage-tools .seg button{font-size:11px;font-weight:700;padding:4px 3px}
+html.mobi #sheetWork .zoomctl output{font-size:10.5px;min-width:31px}
+html.mobi #sheetWork .zoomctl button{width:24px;height:24px}
+html.mobi #mDock .mgroup-btn .ml{font-size:10.5px}
+html.mobi .sheet .tabs button,html.mobi nav.tabs button{font-weight:700}
+
+/* ---- FIT button: visible in BOTH views (was display:none on mobile) ---- */
+html.mobi #sheetWork #zoomFit{display:inline-flex!important;align-items:center;justify-content:center;font-size:11.5px;padding:0 7px}
+html.mobi #sheetWork .stage-tools{gap:4px}
+html.mobi #sheetWork .zoomctl{gap:3px;padding:2px 3px}
+
+/* ---- left column: new tools fill the free space under Edit/QC ---- */
+#vfCol{display:none}
+html.mobi #vfCol{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;width:100%;padding:2px 0 4px;scrollbar-width:thin}
+.vf-sec{border:1px solid var(--line2);border-radius:10px;background:var(--panel2);padding:6px 4px;display:flex;flex-direction:column;gap:5px}
+.vf-sec-h{font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--gold2);text-transform:uppercase;text-align:center}
+.vf-hint{font-size:9.5px;color:var(--dim);line-height:1.35;text-align:center}
+.vf-name{font-size:10.5px;font-weight:800;color:var(--txt);line-height:1.3;word-break:break-word;text-align:center}
+.vf-pos{font-size:9.5px;color:var(--gold2);font-weight:700;text-align:center}
+.vf-q{font-size:9.5px;color:var(--mut);line-height:1.35;text-align:center}
+.vf-q b{color:var(--txt)}
+.vf-msg{font-size:9.5px;color:var(--mut);line-height:1.35;text-align:center;min-height:12px}
+.vf-msg.err{color:#ff8f8f}
+.vf-btn{width:100%;min-height:34px;border:1px solid var(--line2);background:var(--panel3);color:var(--txt);border-radius:8px;font-size:10.5px;font-weight:700;padding:4px 2px;cursor:pointer;line-height:1.25}
+.vf-btn:active{border-color:var(--gold)}
+.vf-btn[disabled]{opacity:.45;pointer-events:none}
+.vf-btn.vf-big{min-height:42px;font-size:11px}
+.vf-btn.vf-danger{color:#ff9c9c}
+.vf-btn.vf-on{border-color:var(--gold);color:var(--gold2)}
+.vf-row2{display:flex;gap:4px}
+.vf-row2 .vf-btn{flex:1 1 0;min-width:0}
+.vf-stack{display:flex;flex-direction:column;gap:5px}
+.vf-sec input[type="text"]{width:100%;font-size:11px;padding:6px 4px;background:var(--panel);border:1px solid var(--line);border-radius:7px;color:var(--txt);min-height:32px}
+.vf-sec input[type="color"]{width:100%;height:30px;padding:0;border:1px solid var(--line2);border-radius:7px;background:var(--panel);cursor:pointer}
+.vf-sw{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.vf-sw button{width:15px;height:15px;border-radius:4px;border:1px solid var(--line2);padding:0;cursor:pointer;flex:0 0 auto}
+.vf-setonly{display:flex;flex-direction:column;gap:5px}
+#vfTplBtn .vf-tpl-name{display:block;font-size:8.5px;color:var(--gold2);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---- templates overlay: floats IN FRONT over the canvas, page never scrolls ---- */
+#vfTplOverlay{position:fixed;inset:0;z-index:400;background:rgba(4,5,8,.62);display:flex;align-items:center;justify-content:center;padding:14px}
+#vfTplOverlay[hidden]{display:none}
+.vf-tpl-panel{background:var(--panel);border:1px solid var(--line2);border-radius:16px;width:min(94vw,580px);max-height:88dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.vf-tpl-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
+.vf-tpl-head b{font-size:15px;color:var(--txt)}
+.vf-tpl-head span{font-size:11px;color:var(--dim);display:block}
+#vfTplClose{width:36px;height:36px;border-radius:9px;border:1px solid var(--line2);background:var(--panel3);color:var(--txt);font-size:15px;cursor:pointer;flex:0 0 auto}
+.vf-tpl-grid{overflow-y:auto;padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:9px}
+.vf-tpl-gh{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold2);margin-top:4px}
+.vf-tpl-grid .tpl-card{display:flex;flex-direction:column;gap:5px;align-items:stretch;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px;cursor:pointer;color:var(--mut)}
+.vf-tpl-grid .tpl-card svg{width:100%;height:auto;border-radius:6px;display:block}
+.vf-tpl-grid .tpl-card .nm{font-size:10.5px;font-weight:700;line-height:1.25;text-align:center}
+.vf-tpl-grid .tpl-card.on{border-color:var(--gold);color:var(--gold2)}
+
+</style>
+<script>
+/* ================= v1.1.16 (appended block) =================
+   1) Preview fit: stage box hugs the artwork; FIT = zoom 100%.
+   2) Left-column tools in the free space under Edit/QC: always-visible
+      Edit section (recolour / duplicate / delete / move / refine /
+      replace / add / undo), Templates button (overlay gallery),
+      Auto-fix weak (n), AI Rearrange.
+   3) Weak icons: scored internally; named in the Sets status line;
+      ONE automatic repair pass after generation; no marks on the art. */
+(function(){
+"use strict";
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+/* ---------------- 1) FIT ---------------- */
+function vfFitStage(){
+  var stage=document.getElementById("stage"); if(!stage) return;
+  var holder=document.getElementById("stageHolder"), split=document.getElementById("stageSplit");
+  if(split&&!split.classList.contains("hidden")){
+    stage.style.flex="0 0 auto"; stage.style.height="auto";
+    $$("svg",split).forEach(function(s){ s.style.width="100%"; s.style.height="auto"; });
+    return;
+  }
+  var svg=holder?$("svg",holder):null;
+  if(!svg||!svg.viewBox||!svg.viewBox.baseVal||!svg.viewBox.baseVal.width){
+    stage.style.removeProperty("height"); stage.style.removeProperty("flex"); return;
+  }
+  var vb=svg.viewBox.baseVal, aspect=vb.width/vb.height;
+  var stageW=stage.clientWidth; if(!stageW||!aspect) return;
+  var cs=getComputedStyle(holder);
+  var padX=parseFloat(cs.paddingLeft||0)+parseFloat(cs.paddingRight||0);
+  var padY=parseFloat(cs.paddingTop||0)+parseFloat(cs.paddingBottom||0);
+  var innerW=Math.max(80,stageW-padX-2);
+  var svgCs=getComputedStyle(svg);
+  var maxW=/px$/.test(svgCs.maxWidth||"")?parseFloat(svgCs.maxWidth):Infinity;
+  var maxH=/px$/.test(svgCs.maxHeight||"")?parseFloat(svgCs.maxHeight):Infinity;
+  var dispW=Math.min(innerW,maxW), dispH=dispW/aspect;
+  var capH=Math.max(180,Math.round(window.innerHeight*0.68));
+  if(dispH>Math.min(maxH,capH)){ dispH=Math.min(maxH,capH); }
+  stage.style.flex="0 0 auto";
+  stage.style.height=Math.round(dispH+padY+2)+"px";
+}
+var vfFitTimer=null;
+function vfFitSoon(){ if(vfFitTimer) return; vfFitTimer=setTimeout(function(){ vfFitTimer=null; vfFitStage(); },40); }
+if(typeof applyZoom==="function"){
+  var vfOrigApplyZoom=applyZoom;
+  applyZoom=function(){ var r=vfOrigApplyZoom.apply(this,arguments); vfFitSoon(); return r; };
+}
+window.addEventListener("resize",vfFitSoon);
+if(window.MutationObserver){
+  new MutationObserver(vfFitSoon).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+}
+
+/* ---------------- shared helpers ---------------- */
+function vfCur(){ return (typeof state!=="undefined")?state.current:null; }
+function vfIsSet(c){ return !!(c&&c.setInfo&&["icons","characters","ornaments"].indexOf(c.source)>=0); }
+function vfLayoutOf(c){ return (c&&c.setInfo&&c.setInfo.layout)||"plain"; }
+function vfPlainSvg(c){ return vfLayoutOf(c)==="plain"?c.svg:(c._origSvg||c.svg); }
+function vfCfg(c){
+  var i=c.setInfo, o=c._origInfo||{};
+  var bg=null;
+  try{
+    var d=vfParse(vfPlainSvg(c)), r=d.querySelector("svg");
+    var first=r&&r.firstElementChild;
+    if(first&&first.getAttribute("id")==="background") bg=first.getAttribute("fill");
+  }catch(e){}
+  return {kind:i.kind,count:i.items.length,cols:i.cols||o.cols||1,rows:i.rows||o.rows||1,style:i.style,reqStyle:i.style,colorMode:i.colorMode,
+    allowed:(typeof setColourAllowed==="function")?setColourAllowed():undefined,
+    primary:(typeof setColourPrimary==="function")?setColourPrimary():undefined,
+    bg:bg,styleFromTheme:false,dropped:0,refitted:0};
+}
+function vfParse(s){ return new DOMParser().parseFromString(s,"image/svg+xml"); }
+function vfSubject(id){ return String(id||"").replace(/^(icon|pose|ornament)-\d+-?/,"").replace(/[^a-zA-Z]+/g," ").trim(); }
+function vfMsg(t,err){
+  var m=document.getElementById("vfMsg"); if(m){ m.textContent=t||""; m.className="vf-msg"+(err?" err":""); }
+  var st=document.getElementById("vfSetStat"); if(st) st.textContent=t||"";
+}
+var vfWeakIds=[], vfLastCurrent=null, vfArmAutoRefine=false, vfAutoRefineBusy=false;
+
+function vfComputeWeak(){
+  var c=vfCur();
+  if(!vfIsSet(c)){ vfWeakIds=[]; return; }
+  try{
+    var a=analyzeSet(vfPlainSvg(c),vfCfg(c));
+    vfWeakIds=(a.checks&&a.checks.substance&&a.checks.substance.weak)||[];
+  }catch(e){ vfWeakIds=[]; }
+}
+function vfSnapshot(){
+  var c=vfCur(); if(!c) return;
+  try{
+    state._vfUndo={svg:c.svg,stats:c.stats,source:c.source,title:c.title,keywords:c.keywords,description:c.description,subject:c.subject,ratio:c.ratio,styleUsed:c.styleUsed,
+      setInfo:c.setInfo?JSON.parse(JSON.stringify(c.setInfo)):c.setInfo,
+      _origSvg:c._origSvg,_origInfo:c._origInfo?JSON.parse(JSON.stringify(c._origInfo)):c._origInfo,
+      _origChecks:c._origChecks?JSON.parse(JSON.stringify(c._origChecks)):c._origChecks};
+  }catch(e){}
+}
+function vfUndoEdit(){
+  var p=state._vfUndo; if(!p) return;
+  state._vfUndo=null; state._qcCache=null;
+  setCurrent(p);
+  var lay=vfLayoutOf(p);
+  $$("#layoutSeg button").forEach(function(b){ b.classList.toggle("on",b.dataset.layout===lay); });
+  $$("#tplGallery .tpl-card").forEach(function(b){ b.classList.toggle("on",b.dataset.layout===lay); });
+  vfComputeWeak(); vfSyncUI(); toast("Edit undone");
+}
+/* Commit an edited PLAIN set svg: rebuild items + honest checks, then either
+   refresh in place (plain) or re-apply the active template from the edited
+   original (sheet follows the edit, labels regenerate). */
+function vfCommitSetEdit(newPlainSvg,cfg,keepSelId){
+  var c=vfCur(); if(!c) return;
+  var lay=vfLayoutOf(c);
+  var rb=rebuildSetChecks(newPlainSvg,cfg,(lay==="plain"?c.setInfo.checks:c._origChecks)||c.setInfo.checks);
+  var items=rb.ana.items.map(function(it){ return {id:it.id,paths:it.paths,fills:it.fills}; });
+  c.setInfo.items=items;
+  if(lay==="plain"){
+    c.setInfo.cols=cfg.cols; c.setInfo.rows=cfg.rows; c.setInfo.checks=rb.checks;
+    refreshCurrent(newPlainSvg);
+  }else{
+    c._origSvg=newPlainSvg; c._origChecks=rb.checks;
+    c._origInfo={cols:cfg.cols,rows:cfg.rows};
+    vfApplyLayout(lay);
+  }
+  if(keepSelId) state.selGroup=keepSelId;
+  vfComputeWeak(); vfSyncUI();
+}
+function vfSetBusy(on){
+  $$("#vfCol .vf-btn").forEach(function(b){ b.disabled=!!on; });
+}
+
+/* ---- single-icon generation (mirrors the repair path's pipeline) ---- */
+async function vfGenSingle(subject,fills,cfg){
+  var prompt="Draw ONE single flat vector icon of a "+subject+", as a professional stock icon. Return ONLY an <svg> element and nothing else. The svg must have viewBox \"0 0 1000 1000\" and contain exactly ONE <g id=\"icon\"> holding the icon's <path> elements, centred in the middle 70% of the canvas (roughly x 150..850, y 150..850), drawn LARGE and BOLD with clear readable shapes — a simple, instantly recognisable symbol, not dots or fragments. Use ONLY these fill colours: "+((fills&&fills.length)?fills.join(", "):"#16324f")+". Every path must have a fill attribute, use absolute commands only, and every shape must be a closed path (end with Z). No strokes, no text, no background, no gradients, no extra groups.";
+  var txt=await geminiCall(prompt,{timeout:60000});
+  var v=validateRawSVG(txt); if(!v.ok) return null;
+  var pre=processSVG(v.svgText,{outlineStrokes:false}); if(!pre.ok) return null;
+  var pd=vfParse(pre.svg), proot=pd.querySelector("svg"); if(!proot) return null;
+  var paths=$$("path",proot); if(!paths.length) return null;
+  var gEl=pd.createElementNS("http://www.w3.org/2000/svg","g"); gEl.setAttribute("id","vf-new");
+  paths.forEach(function(p){ gEl.appendChild(p); });
+  var wrap="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 1000\">"+new XMLSerializer().serializeToString(gEl)+"</svg>";
+  var one={kind:"icons",count:1,cols:1,rows:1,style:cfg.style};
+  var fitted=refitSetItems(wrap,one);
+  var fin=processSVG(fitted.svg); if(!fin.ok) return null;
+  var locked=lockSetItems(fin.svg,one);
+  var doc3=vfParse(locked.svg), g3=doc3.querySelector("g"); if(!g3) return null;
+  g3.removeAttribute("xmlns"); g3.removeAttribute("xmlns:xlink");
+  return {g:g3,quality:assessIconQuality(g3,cfg)};
+}
+function vfTranslateGroup(doc,g,dx,dy){
+  $$("path",g).forEach(function(p){
+    p.setAttribute("d",serializePath(transformSegs(parsePath(p.getAttribute("d")||""),1,dx,dy)));
+  });
+}
+function vfPlaceInCell(doc,g,idx,cfg){
+  var bb=groupBBox(g); if(!bb) return;
+  var cx=(idx%cfg.cols)*1000+500, cy=Math.floor(idx/cfg.cols)*1000+500;
+  vfTranslateGroup(doc,g,Math.round(cx-bb.cx),Math.round(cy-bb.cy));
+}
+function vfGrowGrid(root,cfg,count){
+  var rows=Math.max(cfg.rows,Math.ceil(count/cfg.cols));
+  if(rows!==cfg.rows){
+    cfg.rows=rows;
+    root.setAttribute("viewBox","0 0 "+(cfg.cols*1000)+" "+(rows*1000));
+    if(root.getAttribute("width")) root.setAttribute("width",String(cfg.cols*1000));
+    if(root.getAttribute("height")) root.setAttribute("height",String(rows*1000));
+  }
+  return cfg;
+}
+/* Gate-first comparison: not-weak beats weak, then fewer gate reasons,
+   then closed-path ratio. Ink coverage is deliberately NOT scored — a
+   solid block maxes it, so it cannot rank a real symbol below a block. */
+function vfScoreOf(q){ return (q.weak?0:1000)-q.reasons.length*100+Math.round((q.closedRatio||0)*10); }
+
+/* ---------------- set operations ---------------- */
+function vfSelectedSetGroup(){
+  var c=vfCur(); if(!vfIsSet(c)) return null;
+  var id=state.selGroup; if(!id) return null;
+  var doc=vfParse(vfPlainSvg(c)), root=doc.querySelector("svg"); if(!root) return null;
+  var cfg=vfCfg(c), groups=itemGroups(root,cfg);
+  var idx=-1; for(var i=0;i<groups.length;i++) if(groups[i].getAttribute("id")===id) idx=i;
+  if(idx<0) return null;
+  return {c:c,doc:doc,root:root,cfg:cfg,groups:groups,idx:idx,g:groups[idx],id:id};
+}
+function vfRecolour(){
+  var col=($("#vfColor")||{}).value||"#000000";
+  var c=vfCur(); if(!c||!state.selGroup) return;
+  if(vfIsSet(c)){
+    var s=vfSelectedSetGroup(); if(!s) return;
+    vfSnapshot();
+    $$("path",s.g).forEach(function(p){ p.setAttribute("fill",col); });
+    vfCommitSetEdit(new XMLSerializer().serializeToString(s.doc),s.cfg,s.id);
+    vfMsg("Recoloured "+vfSubject(s.id));
+  }else{
+    var ed=document.getElementById("edColor"); if(ed) ed.value=col;
+    editorApply("recolour");
+  }
+  vfSyncUI();
+}
+function vfDelete(){
+  var c=vfCur(); if(!c||!state.selGroup) return;
+  if(vfIsSet(c)){
+    var s=vfSelectedSetGroup(); if(!s) return;
+    vfSnapshot();
+    s.g.remove();
+    state.selGroup=null;
+    vfCommitSetEdit(new XMLSerializer().serializeToString(s.doc),s.cfg,null);
+    vfMsg("Deleted "+vfSubject(s.id));
+  }else{ editorApply("delete"); }
+  vfSyncUI();
+}
+function vfDuplicate(){
+  var c=vfCur(); if(!c||!state.selGroup) return;
+  if(vfIsSet(c)){
+    var s=vfSelectedSetGroup(); if(!s) return;
+    vfSnapshot();
+    var cfg=s.cfg, newIdx=cfg.count;
+    vfGrowGrid(s.root,cfg,newIdx+1);
+    var clone=s.doc.importNode(s.g,true);
+    var nid=s.id+"-copy", n=2, ids={};
+    s.groups.forEach(function(g){ ids[g.getAttribute("id")]=1; });
+    while(ids[nid]) nid=s.id+"-copy-"+(n++);
+    clone.setAttribute("id",nid);
+    s.root.appendChild(clone);
+    vfPlaceInCell(s.doc,clone,newIdx,cfg);
+    vfCommitSetEdit(new XMLSerializer().serializeToString(s.doc),cfg,nid);
+    vfMsg("Duplicated as "+vfSubject(nid)+" — position "+(newIdx+1));
+  }else{ editorApply("duplicate"); }
+  vfSyncUI();
+}
+function vfReorderIds(doc,cfg,newOrderIds){
+  var root=doc.querySelector("svg");
+  var groups=itemGroups(root,cfg), byId={};
+  groups.forEach(function(g){ byId[g.getAttribute("id")]=g; });
+  newOrderIds.forEach(function(id,k){
+    var g=byId[id]; if(!g) return;
+    var cur=groups.indexOf(g); if(cur===k) return;
+    var dx=((k%cfg.cols)-(cur%cfg.cols))*1000, dy=(Math.floor(k/cfg.cols)-Math.floor(cur/cfg.cols))*1000;
+    if(dx||dy) vfTranslateGroup(doc,g,dx,dy);
+  });
+  newOrderIds.forEach(function(id){ var g=byId[id]; if(g) root.appendChild(g); });
+}
+function vfMove(dir){
+  var s=vfSelectedSetGroup(); if(!s) return;
+  var j=s.idx+dir;
+  if(j<0||j>=s.groups.length){ vfMsg(dir<0?"Already first":"Already last"); return; }
+  vfSnapshot();
+  var ids=s.groups.map(function(g){ return g.getAttribute("id"); });
+  var t=ids[s.idx]; ids[s.idx]=ids[j]; ids[j]=t;
+  vfReorderIds(s.doc,s.cfg,ids);
+  vfCommitSetEdit(new XMLSerializer().serializeToString(s.doc),s.cfg,s.id);
+  vfMsg(vfSubject(s.id)+" moved to position "+(j+1)+" of "+ids.length);
+  vfSyncUI();
+}
+async function vfRefineReplace(isReplace){
+  var s=vfSelectedSetGroup(); if(!s) return;
+  var subject, newId=null;
+  if(isReplace){
+    var raw=(($("#vfReplaceName")||{}).value||"").trim();
+    if(!raw){ vfMsg("Type the new icon's name first",true); return; }
+    subject=raw;
+    var slug=raw.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"item";
+    var m=s.id.match(/^(icon|pose|ornament)-(\d+)-?/);
+    newId=m?(m[1]+"-"+m[2]+"-"+slug):((SET_PREFIX[s.cfg.kind]||"icon-")+String(s.idx+1).padStart(2,"0")+"-"+slug);
+    var ids={}; s.groups.forEach(function(g){ ids[g.getAttribute("id")]=1; });
+    if(ids[newId]&&newId!==s.id){ var n=2; while(ids[newId+"-"+n]) n++; newId=newId+"-"+n; }
+  }else{ subject=vfSubject(s.id); }
+  var fills=[]; $$("path",s.g).forEach(function(p){ var f=p.getAttribute("fill"); if(f&&fills.indexOf(f)<0) fills.push(f); });
+  var origQ=assessIconQuality(s.g,s.cfg);
+  vfSetBusy(true); vfMsg((isReplace?"Replacing":"Refining")+" "+vfSubject(s.id)+"…");
+  var cand=null;
+  try{ cand=await vfGenSingle(subject,fills,s.cfg); }catch(e){}
+  vfSetBusy(false);
+  if(!cand){ vfMsg((isReplace?"Replace":"Refine")+" failed — original kept",true); vfSyncUI(); return; }
+  if(vfScoreOf(cand.quality)<vfScoreOf(origQ)){
+    vfMsg("New version was weaker — original kept",true); vfSyncUI(); return;
+  }
+  vfSnapshot();
+  var ng=s.doc.importNode(cand.g,true);
+  ng.setAttribute("id",isReplace?newId:s.id);
+  s.root.appendChild(ng);
+  vfPlaceInCell(s.doc,ng,s.idx,s.cfg);
+  s.g.replaceWith(ng);
+  vfCommitSetEdit(new XMLSerializer().serializeToString(s.doc),s.cfg,isReplace?newId:s.id);
+  vfMsg(isReplace?("Replaced with "+subject):("Refined "+vfSubject(s.id)));
+  vfSyncUI();
+}
+async function vfAddIcon(){
+  var c=vfCur(); if(!vfIsSet(c)) return;
+  var raw=(($("#vfAddName")||{}).value||"").trim();
+  if(!raw){ vfMsg("Type the new icon's name first",true); return; }
+  var cfg=vfCfg(c);
+  var fills=[];
+  (c.setInfo.items||[]).forEach(function(it){ (it.fills||[]).forEach(function(f){ if(fills.indexOf(f)<0) fills.push(f); }); });
+  vfSetBusy(true); vfMsg("Drawing "+raw+"…");
+  var cand=null;
+  try{ cand=await vfGenSingle(raw,fills.slice(0,6),cfg); }catch(e){}
+  vfSetBusy(false);
+  if(!cand){ vfMsg("Could not draw that icon — set unchanged",true); vfSyncUI(); return; }
+  vfSnapshot();
+  var doc=vfParse(vfPlainSvg(c)), root=doc.querySelector("svg");
+  var slug=raw.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"item";
+  var nid=(SET_PREFIX[cfg.kind]||"icon-")+String(cfg.count+1).padStart(2,"0")+"-"+slug;
+  var ids={}; itemGroups(root,cfg).forEach(function(g){ ids[g.getAttribute("id")]=1; });
+  if(ids[nid]){ var n=2; while(ids[nid+"-"+n]) n++; nid=nid+"-"+n; }
+  var newIdx=cfg.count;
+  vfGrowGrid(root,cfg,newIdx+1);
+  var ng=doc.importNode(cand.g,true); ng.setAttribute("id",nid);
+  root.appendChild(ng);
+  vfPlaceInCell(doc,ng,newIdx,cfg);
+  var inp=document.getElementById("vfAddName"); if(inp) inp.value="";
+  vfCommitSetEdit(new XMLSerializer().serializeToString(doc),cfg,nid);
+  vfMsg("Added "+raw+" — position "+(newIdx+1)+(cand.quality.weak?" (QC flags it as weak)":""));
+  vfSyncUI();
+}
+
+/* ---- auto-refine: ONE pass over the weak icons, originals kept on failure ---- */
+async function vfAutoRefine(manual){
+  var c=vfCur();
+  if(!vfIsSet(c)||vfAutoRefineBusy) return;
+  vfComputeWeak();
+  if(!vfWeakIds.length){ if(manual) vfMsg("No weak icons right now"); return; }
+  if(vfLayoutOf(c)!=="plain"){ if(manual) vfMsg("Switch to Plain grid to auto-fix icons",true); return; }
+  var cfg=vfCfg(c), names=vfWeakIds.map(vfSubject);
+  vfAutoRefineBusy=true; vfSetBusy(true);
+  setStatus("#setStatus","Weak icons: "+names.join(", ")+" — auto-refining…");
+  await new Promise(function(r){ setTimeout(r,450); });
+  var before=vfWeakIds.slice(), changed=false, err=false;
+  try{
+    var rep=await repairWeakIcons(vfPlainSvg(c),cfg,before);
+    if(rep&&rep.changed){
+      changed=true;
+      var rb=rebuildSetChecks(rep.svg,cfg,c.setInfo.checks);
+      c.setInfo.items=rb.ana.items.map(function(it){ return {id:it.id,paths:it.paths,fills:it.fills}; });
+      c.setInfo.checks=rb.checks;
+      refreshCurrent(rep.svg);
+    }
+  }catch(e){ err=true; }
+  vfAutoRefineBusy=false; vfSetBusy(false);
+  vfComputeWeak();
+  var stillIds=before.filter(function(id){ return vfWeakIds.indexOf(id)>=0; });
+  var fixed=before.length-stillIds.length;
+  if(err){
+    setStatus("#setStatus","Auto-refine failed — original icons kept. Weak icons: "+names.join(", "),"err");
+    vfMsg("Auto-refine failed — originals kept",true);
+  }else{
+    var line="Auto-refine: "+fixed+" fixed · "+stillIds.length+" still weak"+(stillIds.length?(" ("+stillIds.map(vfSubject).join(", ")+") — tap it and choose Refine"):"");
+    setStatus("#setStatus",line,stillIds.length?"":"ok");
+    vfMsg(line);
+  }
+  vfSyncUI();
+}
+
+/* ---- AI Rearrange: model proposes an order; validated permutation or score fallback ---- */
+async function vfAIRearrange(){
+  var c=vfCur(); if(!vfIsSet(c)) return;
+  var cfg=vfCfg(c);
+  var doc=vfParse(vfPlainSvg(c)), root=doc.querySelector("svg");
+  var groups=itemGroups(root,cfg);
+  var names=groups.map(function(g){ return vfSubject(g.getAttribute("id")); });
+  if(names.length<2){ vfMsg("Too few icons to rearrange"); return; }
+  vfSetBusy(true); vfMsg("Asking AI for the best order…");
+  var orderNames=null;
+  try{
+    var prompt="You are arranging a flat vector icon set for a stock presentation sheet. Theme: \""+(c.subject||"")+"\". The set has these icons, in their current order:\n"+names.map(function(n,i){ return (i+1)+". "+n; }).join("\n")+"\nReturn ONLY a JSON array of these exact icon names (each name exactly once, no other text) in the best presentation order: the most central and important icons first, related icons grouped together.";
+    var txt=await geminiCall(prompt,{timeout:45000});
+    var m=String(txt).match(/\[[\s\S]*\]/);
+    var arr=m?JSON.parse(m[0]):null;
+    if(arr&&arr.length===names.length){
+      var a=[].concat(arr).sort(), b=[].concat(names).sort(), ok=true;
+      for(var i=0;i<a.length;i++) if(a[i]!==b[i]) ok=false;
+      if(ok) orderNames=arr;
+    }
+  }catch(e){}
+  var aiOk=!!orderNames;
+  if(!orderNames){
+    var sc=scoreSetIcons(groups,c.subject||"");
+    orderNames=sc.slice().sort(function(x,y){ return y.score-x.score; }).map(function(s){ return vfSubject(s.id); });
+  }
+  /* names -> ids (queue per name, duplicates safe) */
+  var byName={};
+  groups.forEach(function(g){ var nm=vfSubject(g.getAttribute("id")); (byName[nm]=byName[nm]||[]).push(g.getAttribute("id")); });
+  var newIds=orderNames.map(function(nm){ var q=byName[nm]||[]; return q.shift(); }).filter(Boolean);
+  vfSetBusy(false);
+  var curIds=groups.map(function(g){ return g.getAttribute("id"); });
+  if(newIds.length!==curIds.length){ vfMsg("Rearrange failed — order unchanged",true); vfSyncUI(); return; }
+  if(newIds.join("|")===curIds.join("|")){
+    setStatus("#setStatus",aiOk?"AI order applied — already in that order":"Sorted by quality — already in that order");
+    vfMsg("Already in that order"); vfSyncUI(); return;
+  }
+  vfSnapshot();
+  vfReorderIds(doc,cfg,newIds);
+  vfCommitSetEdit(new XMLSerializer().serializeToString(doc),cfg,state.selGroup);
+  setStatus("#setStatus",aiOk?"AI order applied":"Sorted by quality — AI order unavailable",aiOk?"ok":"");
+  vfMsg(aiOk?"AI order applied":"Sorted by quality — AI order unavailable");
+  vfSyncUI();
+}
+
+/* ---------------- templates overlay ----------------
+   The template registry lives in the app's own closure, so the overlay
+   clones the app's gallery cards (preview + name) and applies a template by
+   clicking the app's own gallery/segment control — the exact pipeline. */
+var vfTplNames={plain:"Plain grid"};
+function vfTplName(lay){ return vfTplNames[lay]||lay; }
+function vfApplyLayout(lay){
+  var t=document.querySelector('#tplGallery .tpl-card[data-layout="'+lay+'"]')||document.querySelector('#layoutSeg [data-layout="'+lay+'"]');
+  if(t){ t.click(); return true; }
+  if(typeof applySetLayout==="function"){ applySetLayout(lay); return true; }
+  return false;
+}
+function vfFillTplGrid(){
+  var grid=document.getElementById("vfTplGrid"); if(!grid) return;
+  var gal=document.getElementById("tplGallery");
+  grid.innerHTML="";
+  var plain=document.createElement("button"); plain.type="button"; plain.className="tpl-card"; plain.dataset.layout="plain";
+  plain.innerHTML="<span class=\"nm\">▦ Plain grid / No template</span>";
+  grid.appendChild(plain);
+  if(gal){
+    Array.prototype.slice.call(gal.children).forEach(function(ch){
+      if(ch.classList&&ch.classList.contains("tpl-group-h")){
+        var h=document.createElement("div"); h.className="vf-tpl-gh"; h.textContent=ch.textContent; grid.appendChild(h);
+      }else if(ch.classList&&ch.classList.contains("tpl-card")){
+        var cl=ch.cloneNode(true); grid.appendChild(cl);
+        var nm=cl.querySelector(".nm");
+        if(nm) vfTplNames[cl.dataset.layout]=nm.textContent.trim();
+      }
+    });
+  }
+  var c=vfCur(), lay=vfLayoutOf(c);
+  $$(".tpl-card",grid).forEach(function(b){ b.classList.toggle("on",b.dataset.layout===lay); });
+}
+function vfOpenTpl(){
+  var ov=document.getElementById("vfTplOverlay"); if(!ov) return;
+  vfFillTplGrid();
+  ov.hidden=false;
+}
+function vfCloseTpl(){ var ov=document.getElementById("vfTplOverlay"); if(ov) ov.hidden=true; }
+function vfBuildTplOverlay(){
+  if(document.getElementById("vfTplOverlay")) return;
+  var ov=document.createElement("div"); ov.id="vfTplOverlay"; ov.hidden=true;
+  ov.innerHTML="<div class=\"vf-tpl-panel\"><div class=\"vf-tpl-head\"><div><b>Templates</b><span>One tap applies it to the canvas</span></div><button type=\"button\" id=\"vfTplClose\" title=\"Close\">✕</button></div><div class=\"vf-tpl-grid\" id=\"vfTplGrid\"></div></div>";
+  document.body.appendChild(ov);
+  $("#vfTplClose").addEventListener("click",vfCloseTpl);
+  ov.addEventListener("click",function(e){ if(e.target===ov) vfCloseTpl(); });
+  $("#vfTplGrid").addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".tpl-card"):null; if(!b) return;
+    vfCloseTpl();
+    vfApplyLayout(b.dataset.layout);
+    vfComputeWeak(); vfSyncUI();
+  });
+}
+
+/* ---------------- left-column UI ---------------- */
+function vfBuildUI(){
+  var util=document.getElementById("mUtil");
+  if(!util||document.getElementById("vfCol")) return;
+  var col=document.createElement("div"); col.id="vfCol";
+  col.innerHTML=
+   "<div class=\"vf-sec\" id=\"vfEditSec\">"
+  +"  <div class=\"vf-sec-h\">✎ Edit</div>"
+  +"  <div class=\"vf-hint\" id=\"vfEditHint\">Tap an icon to edit it</div>"
+  +"  <div id=\"vfEditBody\" hidden>"
+  +"    <div class=\"vf-name\" id=\"vfSelName\"></div>"
+  +"    <div class=\"vf-pos\" id=\"vfSelPos\"></div>"
+  +"    <div class=\"vf-q\" id=\"vfSelQ\"></div>"
+  +"    <input type=\"color\" id=\"vfColor\" value=\"#e23b3b\">"
+  +"    <div class=\"vf-sw\" id=\"vfSwatches\"></div>"
+  +"    <button type=\"button\" class=\"vf-btn\" id=\"vfRecolour\">Recolour</button>"
+  +"    <div class=\"vf-stack\"><button type=\"button\" class=\"vf-btn\" id=\"vfDup\">Duplicate</button><button type=\"button\" class=\"vf-btn vf-danger\" id=\"vfDel\">Delete</button></div>"
+  +"    <div class=\"vf-setonly\" id=\"vfSetOnly\">"
+  +"      <div class=\"vf-stack\"><button type=\"button\" class=\"vf-btn\" id=\"vfMovePrev\">◀ Move earlier</button><button type=\"button\" class=\"vf-btn\" id=\"vfMoveNext\">Move later ▶</button></div>"
+  +"      <button type=\"button\" class=\"vf-btn\" id=\"vfRefine\">↻ Refine this icon</button>"
+  +"      <input type=\"text\" id=\"vfReplaceName\" placeholder=\"Replace with… e.g. rocket\">"
+  +"      <button type=\"button\" class=\"vf-btn\" id=\"vfReplace\">Replace icon</button>"
+  +"    </div>"
+  +"    <button type=\"button\" class=\"vf-btn\" id=\"vfUndo\" hidden>↩ Undo edit</button>"
+  +"    <div class=\"vf-msg\" id=\"vfMsg\"></div>"
+  +"  </div>"
+  +"  <div class=\"vf-setonly\" id=\"vfSetTools\" style=\"display:none\">"
+  +"    <input type=\"text\" id=\"vfAddName\" placeholder=\"New icon name\">"
+  +"    <button type=\"button\" class=\"vf-btn\" id=\"vfAdd\">＋ Add icon</button>"
+  +"  </div>"
+  +"</div>"
+  +"<button type=\"button\" class=\"vf-btn vf-big\" id=\"vfTplBtn\">▦ Templates<span class=\"vf-tpl-name\" id=\"vfTplName\"></span></button>"
+  +"<button type=\"button\" class=\"vf-btn vf-big\" id=\"vfAutoFix\" hidden>Auto-fix weak (0)</button>"
+  +"<button type=\"button\" class=\"vf-btn vf-big\" id=\"vfAIRearr\">✦ AI Rearrange</button>";
+  util.appendChild(col);
+  $("#vfRecolour").addEventListener("click",vfRecolour);
+  $("#vfColor").addEventListener("change",vfRecolour);
+  $("#vfDel").addEventListener("click",vfDelete);
+  $("#vfDup").addEventListener("click",vfDuplicate);
+  $("#vfMovePrev").addEventListener("click",function(){ vfMove(-1); });
+  $("#vfMoveNext").addEventListener("click",function(){ vfMove(1); });
+  $("#vfRefine").addEventListener("click",function(){ vfRefineReplace(false); });
+  $("#vfReplace").addEventListener("click",function(){ vfRefineReplace(true); });
+  $("#vfAdd").addEventListener("click",vfAddIcon);
+  $("#vfUndo").addEventListener("click",vfUndoEdit);
+  $("#vfTplBtn").addEventListener("click",vfOpenTpl);
+  $("#vfAutoFix").addEventListener("click",function(){ vfAutoRefine(true); });
+  $("#vfAIRearr").addEventListener("click",vfAIRearrange);
+  var gen=document.getElementById("btnSetGenerate");
+  if(gen) gen.addEventListener("click",function(){ vfArmAutoRefine=true; setTimeout(function(){ vfArmAutoRefine=false; },180000); },true);
+  var list=document.getElementById("setList");
+  if(list) list.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("button")) return;
+    var row=e.target.closest?e.target.closest(".srow"):null; if(!row) return;
+    var sp=row.querySelector("span"); var id=sp?sp.textContent.trim():"";
+    if(id&&typeof selectGroup==="function"){ selectGroup(id); vfSyncUI(); }
+  });
+  vfBuildTplOverlay();
+  vfSyncUI();
+}
+if(typeof selectGroup==="function"){
+  var vfOrigSelect=selectGroup;
+  selectGroup=function(){ var r=vfOrigSelect.apply(this,arguments); setTimeout(vfSyncUI,0); return r; };
+}
+if(typeof closeEditor==="function"){
+  var vfOrigClose=closeEditor;
+  closeEditor=function(){ var r=vfOrigClose.apply(this,arguments); setTimeout(vfSyncUI,0); return r; };
+}
+function vfIsSetsTab(){
+  var sh=document.getElementById("sheetWork");
+  return !!(sh&&sh.dataset&&sh.dataset.tab==="sets");
+}
+function vfSyncUI(){
+  var c=vfCur(), isSet=vfIsSet(c), setsTab=vfIsSetsTab();
+  var hint=document.getElementById("vfEditHint"), body=document.getElementById("vfEditBody");
+  if(!body) return;
+  var selId=(typeof state!=="undefined")?state.selGroup:null;
+  var valid=false, pos=-1, items=isSet?(c.setInfo.items||[]):[];
+  if(c&&selId){
+    if(isSet){ for(var i=0;i<items.length;i++) if(items[i].id===selId){ valid=true; pos=i; } }
+    else valid=true;
+  }
+  if(valid){
+    hint.hidden=true; body.hidden=false;
+    $("#vfSelName").textContent=selId;
+    var posEl=document.getElementById("vfSelPos");
+    if(isSet){ posEl.textContent="Position "+(pos+1)+" of "+items.length; posEl.hidden=false; }
+    else posEl.hidden=true;
+    var qEl=document.getElementById("vfSelQ");
+    if(isSet){
+      try{
+        var doc=vfParse(vfPlainSvg(c)), root=doc.querySelector("svg"), cfg=vfCfg(c);
+        var groups=itemGroups(root,cfg);
+        var sc=scoreSetIcons(groups,c.subject||"");
+        var mine=null; sc.forEach(function(s){ if(s.id===selId) mine=s; });
+        var g=null; groups.forEach(function(gg){ if(gg.getAttribute("id")===selId) g=gg; });
+        var q=g?assessIconQuality(g,cfg):null;
+        var pct=mine?Math.min(99,Math.round(mine.score)):null;
+        qEl.innerHTML="Quality (tool score): <b>"+(pct==null?"—":pct+"%")+"</b>"+(q&&q.weak?(" — "+esc(q.reasons[0]||"weak")):"");
+      }catch(e){ qEl.textContent=""; }
+    } else qEl.textContent="";
+    var so=document.getElementById("vfSetOnly"); if(so) so.style.display=isSet?"flex":"none";
+    var prev=document.getElementById("vfMovePrev"), next=document.getElementById("vfMoveNext");
+    if(prev) prev.disabled=!(isSet&&pos>0);
+    if(next) next.disabled=!(isSet&&pos>=0&&pos<items.length-1);
+    /* swatches: the design's current colours + black/white */
+    var sw=document.getElementById("vfSwatches");
+    if(sw){
+      var fills=[];
+      try{
+        var d2=vfParse(isSet?vfPlainSvg(c):c.svg);
+        $$("path",d2).forEach(function(p){ var f=p.getAttribute("fill"); if(f&&f!=="none"&&fills.indexOf(f)<0) fills.push(f); });
+      }catch(e){}
+      ["#000000","#ffffff"].forEach(function(f){ if(fills.indexOf(f)<0) fills.push(f); });
+      sw.innerHTML="";
+      fills.slice(0,10).forEach(function(f){
+        var b=document.createElement("button"); b.type="button"; b.title=f; b.style.background=f;
+        b.addEventListener("click",function(){ var ci=document.getElementById("vfColor"); if(ci) ci.value=f; vfRecolour(); });
+        sw.appendChild(b);
+      });
+    }
+  }else{
+    hint.hidden=false; body.hidden=true;
+  }
+  var undo=document.getElementById("vfUndo");
+  if(undo) undo.hidden=!(typeof state!=="undefined"&&state._vfUndo);
+  var tools=document.getElementById("vfSetTools");
+  if(tools) tools.style.display=isSet?"flex":"none";
+  var tplBtn=document.getElementById("vfTplBtn");
+  if(tplBtn){
+    if(Object.keys(vfTplNames).length<3){
+      $$("#tplGallery .tpl-card").forEach(function(card){ var nm=card.querySelector(".nm"); if(nm) vfTplNames[card.dataset.layout]=nm.textContent.trim(); });
+    }
+    tplBtn.style.display=setsTab?"block":"none";
+    tplBtn.classList.toggle("vf-on",isSet&&vfLayoutOf(c)!=="plain");
+    var tn=document.getElementById("vfTplName");
+    if(tn) tn.textContent=isSet?(" · "+vfTplName(vfLayoutOf(c))):"";
+  }
+  var af=document.getElementById("vfAutoFix");
+  if(af){
+    var show=setsTab&&isSet&&vfWeakIds.length>0;
+    af.hidden=!show;
+    if(show) af.textContent="Auto-fix weak ("+vfWeakIds.length+")";
+  }
+  var ar=document.getElementById("vfAIRearr");
+  if(ar) ar.style.display=(setsTab&&isSet)?"block":"none";
+  vfFitSoon();
+}
+/* poll: build UI when the layout script is ready; react to new designs */
+var vfPoll=setInterval(function(){
+  vfBuildUI();
+  var c=vfCur();
+  if(c!==vfLastCurrent){
+    vfLastCurrent=c;
+    vfComputeWeak(); vfSyncUI();
+    if(vfArmAutoRefine&&vfIsSet(c)&&vfWeakIds.length&&!vfAutoRefineBusy){
+      vfArmAutoRefine=false;
+      setTimeout(function(){ vfAutoRefine(false); },350);
+    }
+  }
+},900);
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ vfBuildUI(); vfFitSoon(); });
+else { vfBuildUI(); vfFitSoon(); }
+})();
+
+</script>
 </body>
 </html>
