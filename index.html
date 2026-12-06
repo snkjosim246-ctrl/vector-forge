@@ -1615,7 +1615,7 @@ html.mobi.view-desktop main{padding:0 10px 24px}
           <div class="hint">Free plan: 50 generation credits per day. Pro removes the limit — the state is stored only in this browser, no account, no payment handled by the tool.</div>
         </div>
       </div>
-      <div class="sig">VectorForge v1.1.16 · Developed by <b>Jasim</b></div>
+      <div class="sig">VectorForge v1.1.17 · Developed by <b>Jasim</b></div>
     </div>
   </section>
 </main>
@@ -2855,7 +2855,7 @@ if(typeof define === 'function' && define.amd){
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const APP_VERSION="1.1.16";
+const APP_VERSION="1.1.17";
 const state={
   key:"", models:[], model:"", style:"auto", ratio:"1:1",
   palette:null, customColors:["#e9b44c","#2ec4b6","#e63946","#f1fa8c","#22223b"],
@@ -6189,7 +6189,7 @@ async function libSaveObject(o){
   const item={name:o.title||o.subject||"Untitled vector",svg:o.svg,thumb,source:o.source,
     created:Date.now(),keywords:o.keywords||[],description:o.description||"",ratio:o.ratio||"",pathCount:o.stats?o.stats.pathCount:0,
     fp,colorSig:colourSignature(o.svg),styleKind:o.styleKind||styleKindOf(o),
-    setInfo:o.setInfo||null,accepted:false,sold:false,releaseId:o.releaseId||""};
+    setInfo:o.setInfo||null,_origSvg:o._origSvg||null,_origInfo:o._origInfo||null,_origChecks:o._origChecks||null,accepted:false,sold:false,releaseId:o.releaseId||""};
   const ok=await libAdd(item);
   return ok?item:null;
 }
@@ -6241,7 +6241,7 @@ async function renderLibrary(){
         if(proc.ok){
           state.traceImg=null;
           const itDesc=designDescription({title:it.name,description:it.description,subject:it.name,source:it.source});
-          const cur={svg:embedMeta(proc.svg,it.name,it.keywords&&it.keywords.length?it.keywords:null,itDesc),stats:proc.stats,source:it.source,title:it.name,keywords:it.keywords||null,description:itDesc,ratio:it.ratio||"",subject:it.name,setInfo:it.setInfo||null,releaseId:it.releaseId||""};
+          const cur={svg:embedMeta(proc.svg,it.name,it.keywords&&it.keywords.length?it.keywords:null,itDesc),stats:proc.stats,source:it.source,title:it.name,keywords:it.keywords||null,description:itDesc,ratio:it.ratio||"",subject:it.name,setInfo:it.setInfo||null,releaseId:it.releaseId||"",_origSvg:it._origSvg||undefined,_origInfo:it._origInfo||undefined,_origChecks:it._origChecks||undefined};
           if(cur.source==="pattern"&&cur.setInfo) cur.previewSvg=tilePreviewSVG(cur.svg,cur.setInfo.tile||"grid");
           setCurrent(cur);
           switchTab(cur.source==="trace"?"trace":cur.source==="pattern"?"pattern":["icons","characters","ornaments"].includes(cur.source)?"sets":"create");
@@ -7766,6 +7766,495 @@ var vfPoll=setInterval(function(){
 },900);
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ vfBuildUI(); vfFitSoon(); });
 else { vfBuildUI(); vfFitSoon(); }
+})();
+
+</script>
+<style id="vf117style">
+/* ================= v1.1.17: readability — bigger, clearer UI text =================
+   Jasim (2026-12-06): "লেখাগুলো দেখতেই পাচ্ছি না মোবাইলে" — text must be
+   clearly readable on his phone. Sizes raised across the tool; the verdict
+   badge/caption may wrap to two lines instead of clipping sideways in the
+   narrow left column. */
+html.mobi .mgroup-btn{min-height:52px}
+html.mobi .mgroup-btn .mi{font-size:17px}
+html.mobi .mgroup-btn .ml{font-size:11px;letter-spacing:.2px}
+html.mobi .mrail-btn .ml{font-size:9.5px}
+#vfCol .vf-sec-h{font-size:12.5px}
+#vfCol .vf-btn{font-size:12px;padding:7px 3px}
+#vfCol .vf-btn.vf-big{font-size:13px;padding:9px 4px}
+#vfCol .vf-hint{font-size:11.5px;line-height:1.45}
+#vfCol .vf-name{font-size:12.5px}
+#vfCol .vf-pos{font-size:11px}
+#vfCol .vf-q{font-size:11.5px;line-height:1.45}
+#vfCol .vf-msg{font-size:11.5px;line-height:1.45}
+#vfCol .vf-tpl-name{font-size:10.5px}
+#vfCol input[type="text"]{font-size:12.5px;padding:8px 7px}
+html.mobi #mUtil #mVerdict .mv-cap{font-size:9px;white-space:normal;text-align:center;line-height:1.3}
+html.mobi #mUtil #mVerdict .badge{font-size:10.5px;white-space:normal;text-align:center;line-height:1.25;padding:3px 4px}
+html.mobi #sheetWork .stage-tools .seg button{font-size:12px;min-height:30px;padding:5px 6px}
+html.mobi #sheetWork .zoomctl output{font-size:11.5px;min-width:38px}
+html.mobi #sheetWork #zoomFit{font-size:11.5px}
+html.mobi #sheetWork .stage-title{font-size:13.5px}
+html.mobi nav.tabs.open button[data-tab]{font-size:14px}
+html.mobi .mchip{font-size:12.5px;padding:7px 10px}
+html.mobi .field label{font-size:13.5px}
+.statusline{font-size:15px;line-height:1.45}
+.hint{font-size:13.5px}
+.srow{font-size:14px;padding:9px 10px}
+.toast{font-size:15px;line-height:1.45}
+.tpl-card .nm{font-size:14px}
+.vf-tpl-grid .tpl-card .nm{font-size:12px;line-height:1.3}
+.lib-name{font-size:14.5px}
+.lib-sub{font-size:12px}
+/* finger-drag: a drag that starts on artwork must not scroll the page */
+#stageHolder svg > g{touch-action:none}
+#mDock .statusline{font-size:14.5px}
+#setList .srow{font-size:14px}
+html.view-mobile .toast{font-size:15px}
+html.mobi .toast{font-size:15px}
+html:not(.view-desktop) .hint{font-size:13.5px}
+html.view-mobile .hint{font-size:13.5px}
+
+</style>
+<script>
+/* ================= v1.1.17 (appended block) =================
+   1) Canvas/stage sizing: in the phone layout the workspace grid is
+      compacted to the height the stage + dock actually need, so the
+      under-canvas controls sit directly under the stage — no tall black
+      void between the artwork and the prompt/Generate dock.
+   2) Template state self-healing: a set whose plain original was lost
+      (older Library saves do not carry it) gets its plain grid rebuilt
+      from the sheet's own icon groups BEFORE any edit / rearrange /
+      template apply can bake in a wrong 1-column grid. A post-compose
+      check catches a collapsed sheet and rebuilds it, or honestly
+      falls back to the Plain grid instead of claiming READY.
+   3) AI Rearrange (this block's handler): re-orders ONLY — sheet and
+      item sizes never change — and any weak icon is repaired via the
+      app's repair path as part of the same pass.
+   4) Finger-drag: tap a part to select it, then drag it with a finger
+      (or mouse) to a new position. The move is real geometry, goes
+      through the same commit funnel as the Move buttons, is covered
+      by Undo, re-runs QC and is carried into exports. On an applied
+      template sheet, dragging is refused with an explanation (the
+      layout engine owns icon positions there). */
+(function(){
+"use strict";
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function cur(){ return (typeof state!=="undefined")?state.current:null; }
+function isSet(c){ return !!(c&&c.setInfo&&["icons","characters","ornaments"].indexOf(c.source)>=0); }
+function layoutOf(c){ return (c&&c.setInfo&&c.setInfo.layout)||"plain"; }
+function plainSvg(c){ return layoutOf(c)==="plain"?c.svg:(c._origSvg||c.svg); }
+function parseSvg(s){ return new DOMParser().parseFromString(s,"image/svg+xml"); }
+function subjectOf(id){ return String(id||"").replace(/^(icon|pose|ornament)-\d+-?/,"").replace(/[^a-zA-Z]+/g," ").trim(); }
+var PREFIX={icons:"icon-",characters:"pose-",ornaments:"ornament-"};
+
+/* ---------------- template state self-healing ---------------- */
+function setGroupsOf(root,kind){
+  var p=PREFIX[kind]||"icon-";
+  return Array.prototype.slice.call(root.children).filter(function(g){
+    return g.tagName==="g"&&g.getAttribute("id")&&g.getAttribute("id").indexOf(p)===0;
+  });
+}
+function translateGroup(doc,g,dx,dy){
+  $$("path",g).forEach(function(p){
+    p.setAttribute("d",serializePath(transformSegs(parsePath(p.getAttribute("d")||""),1,dx,dy)));
+  });
+}
+function inferColsRows(svgStr,n){
+  var cols=6,rows=4;
+  try{
+    var d=parseSvg(svgStr), r=d.querySelector("svg");
+    var vb=(r.getAttribute("viewBox")||"").split(/\s+/).map(Number);
+    if(vb[2]>0&&vb[3]>0){ cols=Math.max(1,Math.round(vb[2]/1000)); rows=Math.max(1,Math.round(vb[3]/1000)); }
+  }catch(e){}
+  if(cols*rows<n) rows=Math.ceil(n/cols);
+  return {cols:cols,rows:rows};
+}
+function layoutGridFor(kind,n){
+  try{ var L=(typeof SET_LAYOUTS!=="undefined")?SET_LAYOUTS[kind]:null; if(L&&L[n]) return {cols:L[n][0],rows:L[n][1]}; }catch(e){}
+  var cols=Math.max(1,Math.ceil(Math.sqrt(n))); return {cols:cols,rows:Math.ceil(n/cols)};
+}
+/* Rebuild the plain set from a composed sheet: the sheet's icon groups are
+   intact — read their positions, infer the grid (or fall back to reading
+   order + the standard layout for this count), and refit each icon into
+   its plain 1000-unit cell. Geometry is only translated, never redrawn. */
+function reconstructOrig(c,forceOrder){
+  try{
+    var doc=parseSvg(c.svg), root=doc.querySelector("svg"); if(!root) return false;
+    var groups=setGroupsOf(root,c.setInfo.kind); if(!groups.length) return false;
+    var items=groups.map(function(g){ var bb=groupBBoxPrecise(g); return bb?{g:g,bb:bb}:null; }).filter(Boolean);
+    if(!items.length) return false;
+    var n=items.length, cols, rows, assign=null;
+    if(!forceOrder){
+      function cluster(vals){
+        var cs=[];
+        vals.slice().sort(function(a,b){return a-b;}).forEach(function(v){
+          var hit=null;
+          cs.forEach(function(cl){ if(Math.abs(cl.c-v)<250) hit=cl; });
+          if(hit){ hit.n++; hit.c=(hit.c*(hit.n-1)+v)/hit.n; } else cs.push({c:v,n:1});
+        });
+        return cs.map(function(cl){return cl.c;}).sort(function(a,b){return a-b;});
+      }
+      var colC=cluster(items.map(function(x){return x.bb.cx;})), rowC=cluster(items.map(function(x){return x.bb.cy;}));
+      cols=colC.length; rows=rowC.length;
+      function nearest(cs,v){ var bi=0,bd=1e18; cs.forEach(function(cc,i){ var d=Math.abs(cc-v); if(d<bd){bd=d;bi=i;} }); return bi; }
+      var seen={}, ok=true;
+      items.forEach(function(x){ x.col=nearest(colC,x.bb.cx); x.row=nearest(rowC,x.bb.cy); var k=x.col+","+x.row; if(seen[k]) ok=false; seen[k]=1; });
+      if(ok&&cols>=1&&rows>=1&&cols*rows>=n) assign="cluster"; else assign=null;
+    }
+    if(!assign){
+      var g2=layoutGridFor(c.setInfo.kind,n); cols=g2.cols; rows=g2.rows;
+      items.sort(function(a,b){ return (a.bb.cy-b.bb.cy)||(a.bb.cx-b.bb.cx); });
+      items.forEach(function(x,i){ x.col=i%cols; x.row=Math.floor(i/cols); });
+      assign="order";
+    }
+    items.sort(function(a,b){ return (a.row-b.row)||(a.col-b.col); });
+    var skel=parseSvg("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 "+(cols*1000)+" "+(rows*1000)+"\" width=\""+(cols*1000)+"\" height=\""+(rows*1000)+"\"></svg>");
+    var sroot=skel.querySelector("svg");
+    items.forEach(function(x){
+      var ng=skel.importNode(x.g,true);
+      sroot.appendChild(ng);
+      translateGroup(skel,ng,Math.round(x.col*1000+500-x.bb.cx),Math.round(x.row*1000+500-x.bb.cy));
+    });
+    c._origSvg=new XMLSerializer().serializeToString(skel);
+    c._origInfo={cols:cols,rows:rows};
+    return true;
+  }catch(e){ return false; }
+}
+function ensureOrig(c){
+  if(!isSet(c)) return;
+  var lay=layoutOf(c), n=(c.setInfo.items||[]).length||1;
+  if(lay==="plain"){
+    if(!c.setInfo.cols){ var inf=inferColsRows(c.svg,n); c.setInfo.cols=inf.cols; c.setInfo.rows=inf.rows; }
+    return;
+  }
+  if(!c._origSvg||c._origSvg===c.svg){ reconstructOrig(c,false); return; }
+  if(!(c._origInfo&&c._origInfo.cols)){ var inf2=inferColsRows(c._origSvg,n); c._origInfo={cols:inf2.cols,rows:inf2.rows}; }
+}
+/* Post-compose guard: a finished sheet must hold every icon in the same
+   multi-column grid as the plain original. If it collapsed, rebuild the
+   original from the sheet (reading order) and compose once more; if it
+   is still wrong, fall back to the Plain grid with an honest message —
+   never leave a broken sheet wearing a READY verdict. */
+function checkSheet(){
+  var c=cur(); if(!isSet(c)||layoutOf(c)==="plain") return;
+  var lay=layoutOf(c);
+  try{
+    var doc=parseSvg(c.svg), root=doc.querySelector("svg"); if(!root) return;
+    var groups=setGroupsOf(root,c.setInfo.kind);
+    var expected=(c.setInfo.items||[]).length;
+    var colsUsed=0;
+    if(groups.length){
+      var cs=[];
+      groups.forEach(function(g){ var bb=groupBBoxPrecise(g); if(!bb) return;
+        var hit=false; cs.forEach(function(cc){ if(Math.abs(cc-bb.cx)<250) hit=true; });
+        if(!hit) cs.push(bb.cx);
+      });
+      colsUsed=cs.length;
+    }
+    var expectedCols=(c._origInfo&&c._origInfo.cols)||0;
+    var collapsed=(expected>0&&groups.length!==expected)||(expected>=4&&expectedCols>=2&&colsUsed<=1);
+    if(!collapsed) return;
+    if(!c._vfSheetFixed){
+      c._vfSheetFixed=true;
+      if(reconstructOrig(c,true)){
+        applySetLayoutOrig(lay);
+        var c2=cur();
+        if(c2&&layoutOf(c2)!=="plain"){
+          var d2=parseSvg(c2.svg), g2=setGroupsOf(d2.querySelector("svg"),c2.setInfo.kind);
+          if(g2.length===expected){ toast("Template sheet rebuilt — the layout had lost the icon grid"); return; }
+        }
+      }
+    }
+    applySetLayoutOrig("plain");
+    if(typeof setStatus==="function") setStatus("#setStatus","Template sheet could not be built correctly — Plain grid restored so the set stays valid","err");
+    toast("Template problem — Plain grid restored");
+  }catch(e){}
+}
+var applySetLayoutOrig=null;
+if(typeof applySetLayout==="function"){
+  applySetLayoutOrig=applySetLayout;
+  applySetLayout=function(lay){
+    try{ ensureOrig(state.current); }catch(e){}
+    var r=applySetLayoutOrig.apply(this,arguments);
+    try{ checkSheet(); }catch(e){}
+    return r;
+  };
+}
+if(typeof setCurrent==="function"){
+  var scOrig=setCurrent;
+  setCurrent=function(c){
+    var r=scOrig.apply(this,arguments);
+    try{ ensureOrig(state.current); }catch(e){}
+    return r;
+  };
+}
+if(typeof libSaveObject==="function"){
+  var lsoOrig=libSaveObject;
+  libSaveObject=function(o){
+    try{
+      var c=cur();
+      if(o&&o.setInfo&&c&&c.setInfo&&c._origSvg){ o._origSvg=c._origSvg; o._origInfo=c._origInfo||null; o._origChecks=c._origChecks||null; }
+    }catch(e){}
+    return lsoOrig.apply(this,arguments);
+  };
+}
+
+/* ---------------- shared set helpers (mirror the v1.1.16 funnel) ---------------- */
+function cfgOf(c){
+  ensureOrig(c);
+  var i=c.setInfo, o=c._origInfo||{}, bg=null;
+  try{
+    var d=parseSvg(plainSvg(c)), r=d.querySelector("svg"), f=r&&r.firstElementChild;
+    if(f&&f.getAttribute("id")==="background") bg=f.getAttribute("fill");
+  }catch(e){}
+  return {kind:i.kind,count:i.items.length,cols:i.cols||o.cols||1,rows:i.rows||o.rows||1,style:i.style,reqStyle:i.style,colorMode:i.colorMode,
+    allowed:(typeof setColourAllowed==="function")?setColourAllowed():undefined,
+    primary:(typeof setColourPrimary==="function")?setColourPrimary():undefined,
+    bg:bg,styleFromTheme:false,dropped:0,refitted:0};
+}
+function snapshot117(){
+  var c=cur(); if(!c) return;
+  try{
+    state._vfUndo={svg:c.svg,stats:c.stats,source:c.source,title:c.title,keywords:c.keywords,description:c.description,subject:c.subject,ratio:c.ratio,styleUsed:c.styleUsed,
+      setInfo:c.setInfo?JSON.parse(JSON.stringify(c.setInfo)):c.setInfo,
+      _origSvg:c._origSvg,_origInfo:c._origInfo?JSON.parse(JSON.stringify(c._origInfo)):c._origInfo,
+      _origChecks:c._origChecks?JSON.parse(JSON.stringify(c._origChecks)):c._origChecks};
+  }catch(e){}
+}
+function commitSet(newPlainSvg,cfg,keepSelId){
+  var c=cur(); if(!c) return;
+  var lay=layoutOf(c);
+  var rb=rebuildSetChecks(newPlainSvg,cfg,(lay==="plain"?c.setInfo.checks:c._origChecks)||c.setInfo.checks);
+  c.setInfo.items=rb.ana.items.map(function(it){ return {id:it.id,paths:it.paths,fills:it.fills}; });
+  if(lay==="plain"){
+    c.setInfo.cols=cfg.cols; c.setInfo.rows=cfg.rows; c.setInfo.checks=rb.checks;
+    refreshCurrent(newPlainSvg);
+  }else{
+    c._origSvg=newPlainSvg; c._origChecks=rb.checks; c._origInfo={cols:cfg.cols,rows:cfg.rows};
+    var t=document.querySelector('#tplGallery .tpl-card[data-layout="'+lay+'"]')||document.querySelector('#layoutSeg [data-layout="'+lay+'"]');
+    if(t) t.click();
+  }
+  if(keepSelId) state.selGroup=keepSelId;
+}
+function weakIdsOf(c,cfg){
+  try{
+    var a=analyzeSet(plainSvg(c),cfg);
+    return (a.checks&&a.checks.substance&&a.checks.substance.weak)||[];
+  }catch(e){ return []; }
+}
+function setBusy117(on){ $$("#vfCol .vf-btn").forEach(function(b){ b.disabled=!!on; }); }
+function reorderIds(doc,cfg,newOrderIds){
+  var root=doc.querySelector("svg");
+  var groups=itemGroups(root,cfg), byId={};
+  groups.forEach(function(g){ byId[g.getAttribute("id")]=g; });
+  newOrderIds.forEach(function(id,k){
+    var g=byId[id]; if(!g) return;
+    var cu=groups.indexOf(g); if(cu===k) return;
+    var dx=((k%cfg.cols)-(cu%cfg.cols))*1000, dy=(Math.floor(k/cfg.cols)-Math.floor(cu/cfg.cols))*1000;
+    if(dx||dy) translateGroup(doc,g,dx,dy);
+  });
+  newOrderIds.forEach(function(id){ var g=byId[id]; if(g) root.appendChild(g); });
+}
+
+/* ---------------- AI Rearrange + weak repair (v1.1.17 handler) ---------------- */
+var rearrBusy=false;
+async function rearrange117(){
+  var c=cur(); if(!isSet(c)||rearrBusy) return;
+  ensureOrig(c);
+  snapshot117();
+  rearrBusy=true; setBusy117(true);
+  var repairNote="";
+  try{
+    var cfg=cfgOf(c);
+    var weak=weakIdsOf(c,cfg);
+    if(weak.length){
+      setStatus("#setStatus","Rearranging — repairing weak icons first: "+weak.map(subjectOf).join(", ")+"…");
+      try{
+        var rep=await repairWeakIcons(plainSvg(c),cfg,weak.slice());
+        if(rep&&rep.changed) commitSet(rep.svg,cfg,state.selGroup);
+      }catch(e){}
+      c=cur(); cfg=cfgOf(c);
+      var still=weakIdsOf(c,cfg);
+      var fixed=weak.filter(function(id){ return still.indexOf(id)<0; });
+      var left=weak.filter(function(id){ return still.indexOf(id)>=0; });
+      repairNote=" · weak icons: "+fixed.length+" repaired"+(left.length?(" · still weak: "+left.map(subjectOf).join(", ")):"");
+    }
+    var doc=parseSvg(plainSvg(c)), root=doc.querySelector("svg");
+    var groups=itemGroups(root,cfg);
+    var names=groups.map(function(g){ return subjectOf(g.getAttribute("id")); });
+    if(names.length<2){ setStatus("#setStatus","Too few icons to rearrange"+repairNote); return; }
+    setStatus("#setStatus","Asking AI for the best order…");
+    var orderNames=null;
+    try{
+      var prompt="You are arranging a flat vector icon set for a stock presentation sheet. Theme: \""+(c.subject||"")+"\". The set has these icons, in their current order:\n"+names.map(function(n,i){ return (i+1)+". "+n; }).join("\n")+"\nReturn ONLY a JSON array of these exact icon names (each name exactly once, no other text) in the best presentation order: the most central and important icons first, related icons grouped together.";
+      var txt=await geminiCall(prompt,{timeout:45000});
+      var m=String(txt).match(/\[[\s\S]*\]/);
+      var arr=m?JSON.parse(m[0]):null;
+      if(arr&&arr.length===names.length){
+        var a=[].concat(arr).sort(), b=[].concat(names).sort(), ok=true;
+        for(var i=0;i<a.length;i++) if(a[i]!==b[i]) ok=false;
+        if(ok) orderNames=arr;
+      }
+    }catch(e){}
+    var aiOk=!!orderNames;
+    if(!orderNames){
+      var sc=scoreSetIcons(groups,c.subject||"");
+      orderNames=sc.slice().sort(function(x,y){ return y.score-x.score; }).map(function(s){ return subjectOf(s.id); });
+    }
+    var byName={};
+    groups.forEach(function(g){ var nm=subjectOf(g.getAttribute("id")); (byName[nm]=byName[nm]||[]).push(g.getAttribute("id")); });
+    var newIds=orderNames.map(function(nm){ var q=byName[nm]||[]; return q.shift(); }).filter(Boolean);
+    var curIds=groups.map(function(g){ return g.getAttribute("id"); });
+    if(newIds.length!==curIds.length){ setStatus("#setStatus","Rearrange failed — order unchanged"+repairNote,"err"); return; }
+    if(newIds.join("|")===curIds.join("|")){
+      setStatus("#setStatus",(aiOk?"AI order applied — already in that order":"Sorted by quality — already in that order")+repairNote);
+      return;
+    }
+    reorderIds(doc,cfg,newIds);
+    commitSet(new XMLSerializer().serializeToString(doc),cfg,state.selGroup);
+    setStatus("#setStatus",(aiOk?"AI order applied":"Sorted by quality — AI order unavailable")+" — sheet size unchanged"+repairNote,aiOk?"ok":"");
+  }finally{
+    rearrBusy=false; setBusy117(false);
+  }
+}
+function swapRearrangeBtn(){
+  var b=document.getElementById("vfAIRearr");
+  if(!b||b._d117) return;
+  var cl=b.cloneNode(true); cl._d117=true;
+  b.replaceWith(cl);
+  cl.addEventListener("click",function(){ rearrange117(); });
+}
+
+/* ---------------- finger-drag repositioning ---------------- */
+var drag=null;
+function dragStart(e){
+  if(e.button!==undefined&&e.button!==0) return;
+  var c=cur(); if(!c||state.busy) return;
+  if(typeof stageSVGEl!=="function") return;
+  var split=document.getElementById("stageSplit");
+  if(split&&!split.classList.contains("hidden")) return;
+  var svg=stageSVGEl(); if(!svg) return;
+  var g=e.target&&e.target.closest?e.target.closest("g[id]"):null;
+  if(!g||g.parentNode!==svg) return;
+  var id=g.getAttribute("id");
+  if(isSet(c)){
+    if(layoutOf(c)!=="plain"){
+      drag={templated:true,id:id,sx:e.clientX,sy:e.clientY,noted:false};
+      window.addEventListener("pointermove",dragMove,true);
+      window.addEventListener("pointerup",dragEnd,true);
+      window.addEventListener("pointercancel",dragEnd,true);
+      return;
+    }
+    var ok=false; (c.setInfo.items||[]).forEach(function(it){ if(it.id===id) ok=true; });
+    if(!ok) return;
+  }else{
+    if(c.source==="pattern") return;
+    var found=false;
+    try{
+      var d=parseSvg(c.svg), r=d.querySelector("svg");
+      Array.prototype.forEach.call(r.children,function(ch){ if(ch.getAttribute&&ch.getAttribute("id")===id) found=true; });
+    }catch(err){}
+    if(!found) return;
+  }
+  if(state.selGroup!==id&&typeof selectGroup==="function") selectGroup(id);
+  drag={id:id,g:g,svg:svg,sx:e.clientX,sy:e.clientY,dx:0,dy:0,moved:false,templated:false,origT:g.getAttribute("transform")||""};
+  window.addEventListener("pointermove",dragMove,true);
+  window.addEventListener("pointerup",dragEnd,true);
+  window.addEventListener("pointercancel",dragEnd,true);
+}
+function dragMove(e){
+  if(!drag) return;
+  if(drag.templated){
+    if(!drag.noted&&Math.hypot(e.clientX-(drag.sx||e.clientX),e.clientY-(drag.sy||e.clientY))>0){ drag.noted=true; toast("Template is applied — switch to Plain grid to drag icons freely"); }
+    return;
+  }
+  var px=e.clientX-drag.sx, py=e.clientY-drag.sy;
+  if(!drag.moved&&Math.hypot(px,py)<7) return;
+  drag.moved=true;
+  var vb=drag.svg.viewBox.baseVal, rect=drag.svg.getBoundingClientRect();
+  if(!vb||!vb.width||!rect.width) return;
+  drag.dx=Math.round(px*(vb.width/rect.width));
+  drag.dy=Math.round(py*(vb.height/Math.max(1,rect.height)));
+  drag.g.setAttribute("transform","translate("+drag.dx+" "+drag.dy+")"+(drag.origT?(" "+drag.origT):""));
+}
+function dragEnd(){
+  if(!drag) return;
+  var d=drag; drag=null;
+  window.removeEventListener("pointermove",dragMove,true);
+  window.removeEventListener("pointerup",dragEnd,true);
+  window.removeEventListener("pointercancel",dragEnd,true);
+  if(!d.moved||d.templated) return;
+  if(d.origT) d.g.setAttribute("transform",d.origT); else d.g.removeAttribute("transform");
+  var c=cur(); if(!c) return;
+  snapshot117();
+  if(isSet(c)){
+    var cfg=cfgOf(c);
+    var doc=parseSvg(plainSvg(c)), root=doc.querySelector("svg");
+    var groups=itemGroups(root,cfg), g=null;
+    groups.forEach(function(gg){ if(gg.getAttribute("id")===d.id) g=gg; });
+    if(!g) return;
+    translateGroup(doc,g,d.dx,d.dy);
+    commitSet(new XMLSerializer().serializeToString(doc),cfg,d.id);
+    if(typeof setStatus==="function") setStatus("#setStatus","Moved "+subjectOf(d.id)+" — Undo is in the Edit section");
+  }else{
+    var doc2=parseSvg(c.svg), root2=doc2.querySelector("svg"), g2=null;
+    Array.prototype.forEach.call(root2.children,function(ch){ if(ch.getAttribute&&ch.getAttribute("id")===d.id) g2=ch; });
+    if(!g2) return;
+    translateGroup(doc2,g2,d.dx,d.dy);
+    refreshCurrent(new XMLSerializer().serializeToString(doc2));
+    state.selGroup=d.id;
+    toast("Moved "+d.id);
+  }
+}
+var stageEl=document.getElementById("stage");
+if(stageEl) stageEl.addEventListener("pointerdown",dragStart);
+
+/* ---------------- compact workspace grid (no black void) ---------------- */
+function compactGrid(){
+  var rootEl=document.documentElement;
+  if(!rootEl.classList.contains("mobi")) return;
+  var sh=document.getElementById("sheetWork"); if(!sh) return;
+  var grid=sh.querySelector(".grid"), dock=document.getElementById("mDock"), colR=sh.querySelector(".col-r"), stage=document.getElementById("stage");
+  if(!grid||!dock||!colR||!stage) return;
+  var h=0;
+  Array.prototype.forEach.call(colR.children,function(ch){
+    if(!ch.offsetHeight) return;
+    var hh=ch.offsetHeight;
+    if(ch===stage&&!cur()){
+      var em=stage.querySelector(".empty");
+      if(em) hh=em.offsetHeight+26;
+    }
+    var cs=getComputedStyle(ch);
+    h+=hh+(parseFloat(cs.marginTop)||0)+(parseFloat(cs.marginBottom)||0);
+  });
+  var total=h+dock.offsetHeight;
+  if(total<=0) return;
+  var head=document.querySelector("header"), nav=document.getElementById("tabBar");
+  var chips=document.getElementById("mChips");
+  var chipsH=(chips&&chips.offsetHeight&&chips.classList.contains("show"))?chips.offsetHeight+6:0;
+  var avail=window.innerHeight-(head?head.offsetHeight:0)-(nav?nav.offsetHeight:0)-chipsH-32;
+  if(total<=avail){
+    var px=total+"px";
+    if(grid.style.height!==px) grid.style.height=px;
+    return;
+  }
+  /* Content is taller than the screen (e.g. Create tab's tall dock with a
+     square design): shrink the stage — the artwork scales down whole via
+     its max-height — so the page still fits one screen and the dock stays
+     directly under the stage. */
+  var excess=total-avail;
+  var stH=stage.offsetHeight;
+  var newStH=Math.max(150,stH-excess);
+  if(stH-newStH>2) stage.style.height=newStH+"px";
+  var gpx=avail+"px";
+  if(grid.style.height!==gpx) grid.style.height=gpx;
+}
+setInterval(function(){ swapRearrangeBtn(); compactGrid(); },600);
+window.addEventListener("resize",compactGrid);
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",function(){ setTimeout(compactGrid,350); });
+else setTimeout(compactGrid,350);
 })();
 
 </script>
