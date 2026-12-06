@@ -774,6 +774,23 @@ html.mobi #sheetWork .zoomctl{flex:0 0 auto;padding:2px 4px;gap:4px}
 html.mobi #sheetWork .zoomctl button{width:26px;height:26px;font-size:13px}
 html.mobi #sheetWork .zoomctl output{min-width:32px;font-size:10px}
 html.mobi #sheetWork #zoomFit{display:none}
+/* ---------- v1.1.14: layout-only rearrangement (Jasim, voice call 2026-12-06) ----------
+   Centre column = canvas + prompt + Generate + Refine (bottom). EVERY other
+   control lives in the left column. No engine behaviour changes. */
+#keyPill{display:none!important} /* header shows only the green ● Active text */
+#mUtil{display:none}
+html.mobi #sheetWork .grid{grid-template-columns:74px minmax(0,1fr)}
+html.mobi #sheetWork .col-l{grid-row:1/-1}
+html.mobi .mgroup-btn .ml{font-size:8px}
+html.mobi #mUtil{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0}
+html.mobi #mUtil .mgroup-btn{min-height:44px;width:100%}
+html.mobi #mUtil .mgroup-btn.off{opacity:.38;pointer-events:none}
+html.mobi #mUtil .mutil-bottom{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+html.mobi #mUtil #mVerdict{flex-direction:column;align-items:center;width:100%;max-width:none;padding:5px 2px;gap:2px}
+html.mobi #mUtil #mVerdict .mv-cap{font-size:7px;letter-spacing:.2px}
+html.mobi #mUtil #mVerdict .badge{font-size:8px;padding:2px 4px}
+html.mobi .mfly .editorbar{margin:0}
+#sheetWork .col-l .rcards{grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -845,6 +862,7 @@ html.mobi #sheetWork #zoomFit{display:none}
   var TABNAMES={create:"Create",trace:"Trace Image",sets:"Sets",pattern:"Pattern",library:"Library",settings:"Settings",guide:"Settings"};
 
   var built=false, dock=null, fieldsWrap=null, verdict=null, genBar=null, statusSlot=null, details=null, iconRail=null, menuBtn=null, tabName=null;
+  var utilWrap=null, editBtn=null, editFly=null, saveBtn=null, embBtn=null, exportCard=null; /* v1.1.14 left-column utility stack */
   var paneGroups={}; /* paneKey -> [{fly,nodes,btn}] */
 
   function syncChips(){
@@ -938,7 +956,7 @@ html.mobi #sheetWork #zoomFit{display:none}
       var open=details.classList.toggle("open");
       if(open) setTimeout(function(){ details.scrollIntoView({behavior:"smooth",block:"start"}); },40);
     });
-    promptBar.appendChild(fieldsWrap); promptBar.appendChild(verdict);
+    promptBar.appendChild(fieldsWrap); /* v1.1.14: verdict strip lives in the left column (utilWrap), not the dock */
     genBar=document.createElement("div"); genBar.id="mGenBar";
     statusSlot=document.createElement("div"); statusSlot.id="mStatus";
     dock.appendChild(promptBar);
@@ -960,7 +978,49 @@ html.mobi #sheetWork #zoomFit{display:none}
       if(window.MutationObserver) new MutationObserver(function(){ b.classList.toggle("off",target.disabled); }).observe(target,{attributes:true,attributeFilter:["disabled"]});
       iconRail.appendChild(b);
     });
-    if(grid) grid.appendChild(iconRail);
+    /* v1.1.14: the right icon rail is NOT attached to the grid any more — its
+       controls live in the left column now, and the freed width goes to the
+       canvas. (The rail element stays detached; its proxies are unused.) */
+    /* v1.1.14: left-column utility stack — Edit (flyout with the real editor
+       bar) · Save (proxy for the real Save-to-Library button) at the top, and
+       the STOCK QUALITY verdict strip + Embedded button anchored at the
+       bottom of the full-height left column. Mobile only; hidden on desktop,
+       where the same controls sit in the left column as full cards. */
+    utilWrap=document.createElement("div"); utilWrap.id="mUtil";
+    editBtn=document.createElement("button"); editBtn.type="button"; editBtn.className="mgroup-btn"; editBtn.id="mEditBtn";
+    editBtn.innerHTML='<span class="mi">✎</span><span class="ml">Edit</span>';
+    editFly=document.createElement("div"); editFly.className="mfly"; editFly.id="mEditFly";
+    var eh=document.createElement("div"); eh.className="hint"; eh.style.margin="0 0 8px";
+    eh.textContent="Tap a named group in the preview to select it — then recolour, duplicate or delete just that part here.";
+    editFly.appendChild(eh);
+    document.body.appendChild(editFly);
+    editBtn.addEventListener("click",function(ev){ ev.stopPropagation(); toggleFly(editFly,editBtn); });
+    utilWrap.appendChild(editBtn);
+    saveBtn=document.createElement("button"); saveBtn.type="button"; saveBtn.className="mgroup-btn"; saveBtn.id="mSaveBtn";
+    saveBtn.innerHTML='<span class="mi">▦</span><span class="ml">Save</span>';
+    var svT=document.getElementById("btnSaveLib");
+    if(svT){
+      saveBtn.addEventListener("click",function(){ svT.click(); });
+      saveBtn.classList.toggle("off",svT.disabled);
+      if(window.MutationObserver) new MutationObserver(function(){ saveBtn.classList.toggle("off",svT.disabled); }).observe(svT,{attributes:true,attributeFilter:["disabled"]});
+    }
+    utilWrap.appendChild(saveBtn);
+    var utilBottom=document.createElement("div"); utilBottom.className="mutil-bottom";
+    utilBottom.appendChild(verdict);
+    embBtn=document.createElement("button"); embBtn.type="button"; embBtn.className="mgroup-btn"; embBtn.id="mEmbBtn";
+    embBtn.innerHTML='<span class="mi">⛁</span><span class="ml">Embedded</span>';
+    embBtn.addEventListener("click",function(){
+      if(!details) return;
+      var mb=document.getElementById("metaBody"); var card=mb?mb.closest(".card"):null;
+      if(card) card.classList.remove("closed");
+      details.classList.add("open");
+      setTimeout(function(){ if(card) card.scrollIntoView({behavior:"smooth",block:"start"}); else details.scrollIntoView({behavior:"smooth",block:"start"}); },40);
+    });
+    utilBottom.appendChild(embBtn);
+    utilWrap.appendChild(utilBottom);
+    var colL0=sheet.querySelector(".col-l"); if(colL0) colL0.appendChild(utilWrap);
+    var eb0=document.getElementById("btnSvg"); exportCard=eb0?eb0.closest(".card"):null;
+    if(exportCard) slotFor(exportCard);
     /* v1.1.4: style chips row (Create) + App view field inside Settings */
     var chipsEl=document.createElement("div"); chipsEl.id="mChips";
     var styleSegEl=document.getElementById("styleSeg");
@@ -1021,9 +1081,9 @@ html.mobi #sheetWork #zoomFit{display:none}
     var avail=window.innerHeight-(head?head.offsetHeight:0)-(nav?nav.offsetHeight:0)-14;
     var chpF=document.getElementById("mChips"); if(chpF&&chpF.classList.contains("show")) avail-=chpF.offsetHeight+6;
     var need=(dock?dock.offsetHeight:0)+270;
-    var stageCap=Math.round(Math.min(Math.max(window.innerHeight*0.54,260),540));
-    var target=(dock?dock.offsetHeight:0)+stageCap+64;
-    grid.style.height=Math.max(Math.min(avail,target),need,440)+"px";
+    /* v1.1.14: the grid fills the whole remaining screen height (minus main's
+       bottom padding) so the canvas reaches the bottom edge — no dead gap. */
+    grid.style.height=Math.max(avail-20,need,440)+"px";
   }
   function place(){
     var sheet=document.getElementById("sheetWork"); if(!sheet) return;
@@ -1033,10 +1093,11 @@ html.mobi #sheetWork #zoomFit{display:none}
     build(); if(!dock) return;
     var grid=sheet.querySelector(".grid");
     if(effMobile()){
-      if(grid){ slotFor(dock); grid.appendChild(dock); slotFor(iconRail); grid.appendChild(iconRail); }
+      if(grid){ slotFor(dock); grid.appendChild(dock); } /* v1.1.14: no right icon rail — its controls moved into the left column, freeing the width for the canvas */
       var colL=sheet.querySelector(".col-l");
       if(fieldsWrap){ slotFor(fieldsWrap); } /* v1.1.6: prompt stays in the dock — wide, in the old STOCK QUALITY spot under the preview */
-      if(verdict&&statusSlot){ dock.insertBefore(verdict,statusSlot); } /* v1.1.6: STOCK QUALITY strip moves below the Generate bar */
+      /* v1.1.14: the STOCK QUALITY strip no longer sits in the dock — it lives
+         in the left column's utility stack (build() put it there). */
       var vsM=document.getElementById("viewSeg"), vfM=document.getElementById("viewField");
       if(vsM&&vfM){ slotFor(vsM); vfM.appendChild(vsM); }
       PANES.forEach(function(p){
@@ -1051,8 +1112,13 @@ html.mobi #sheetWork #zoomFit{display:none}
       var qb=document.getElementById("qcBadge");
       if(qb){ slotFor(qb); verdict.insertBefore(qb,verdict.firstChild); }
       move(vb,dock);
+      var rbEnd=document.getElementById("refineBar");
+      if(rbEnd) dock.appendChild(rbEnd); /* v1.1.14: Refine is the LAST item in the dock — the very bottom under the canvas */
       move(rc,details);
       colR.querySelectorAll(":scope > .card").forEach(function(c){ move(c,details); });
+      var ebM=document.getElementById("editorBar");
+      if(ebM&&editFly){ slotFor(ebM); editFly.appendChild(ebM); } /* v1.1.14: Edit options live behind the left column's Edit button */
+      if(exportCard) move(exportCard,details); /* its home may be the desktop left column — always collect it into details on mobile */
     } else {
       closeFlyouts();
       var nav=document.getElementById("tabBar"); if(nav) nav.classList.remove("open");
@@ -1068,9 +1134,13 @@ html.mobi #sheetWork #zoomFit{display:none}
       PANES.forEach(function(p){ var st=document.getElementById(STATUS[p[1]]); if(st) restore(st); });
       var qb2=document.getElementById("qcBadge"); if(qb2) restore(qb2);
       restore(dock); restore(iconRail);
-      move(vb,colR); move(rc,colR);
+      var colLD=sheet.querySelector(".col-l");
+      move(vb,colR); move(rc,colLD||colR); /* v1.1.14: QC + Embedded cards live in the left column on desktop too */
       sheet.querySelectorAll(":scope > .card").forEach(function(c){ move(c,colR); });
       details.querySelectorAll(":scope > .card").forEach(function(c){ move(c,colR); });
+      var ebD=document.getElementById("editorBar");
+      if(ebD){ restore(ebD); if(colLD) colLD.appendChild(ebD); } /* Edit options in the left column */
+      if(exportCard){ restore(exportCard); if(colLD) colLD.appendChild(exportCard); } /* Export (incl. Save) directly below Edit */
       if(details) details.classList.remove("open");
     }
     syncTab();
@@ -1374,7 +1444,7 @@ html.mobi #sheetWork #zoomFit{display:none}
             <div class="hint" style="margin-top:11px">Technical file checks only — they make the file clean and Illustrator-ready. Stock acceptance itself is always the agency's decision.</div>
           </div>
           <div class="card">
-            <h3>Title &amp; Keywords <span class="badge none" id="metaBadge">—</span></h3>
+            <h3>Embedded — Title &amp; Keywords <span class="badge none" id="metaBadge">—</span></h3>
             <div id="metaBody">
               <div class="hint" style="margin-top:0">A stock title, a description and 45 keywords are generated with your vector and embedded inside every file you download (SVG / EPS / PNG / JPG).</div>
             </div>
@@ -1516,15 +1586,11 @@ html.mobi #sheetWork #zoomFit{display:none}
           <div class="hint">Free plan: 50 generation credits per day. Pro removes the limit — the state is stored only in this browser, no account, no payment handled by the tool.</div>
         </div>
       </div>
-      <div class="sig">VectorForge v1.1.12 · Developed by <b>Jasim</b></div>
+      <div class="sig">VectorForge v1.1.14 · Developed by <b>Jasim</b></div>
     </div>
   </section>
 </main>
 
-<footer>
-  <span>VectorForge v1.1.12 — single-file tool. Your key, your device, your files.</span>
-  <span class="r">SVG · EPS · PNG · Packs — Adobe Stock &amp; Shutterstock ready</span>
-</footer>
 <div class="modal-wrap hidden" id="packModal">
   <div class="modal">
     <h3 id="packTitle">Upload pack</h3>
@@ -2760,7 +2826,7 @@ if(typeof define === 'function' && define.amd){
 <script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const APP_VERSION="1.1.12";
+const APP_VERSION="1.1.14";
 const state={
   key:"", models:[], model:"", style:"auto", ratio:"1:1",
   palette:null, customColors:["#e9b44c","#2ec4b6","#e63946","#f1fa8c","#22223b"],
@@ -3765,7 +3831,7 @@ function sourceLabel(c){
 function updateStageTitle(){
   const c=state.current;
   $("#stageTitle").firstChild.textContent=c?sourceLabel(c):"Preview";
-  $("#stageSub").textContent=c?(" · "+c.stats.pathCount+" paths · "+c.stats.colourCount+" colours"+(c.setInfo&&c.setInfo.items?" · "+c.setInfo.items.length+" items":"")+" · "+(c.title?escapeHtml(c.title):"")):"nothing generated yet";
+  $("#stageSub").textContent=c?(" · "+(c.title?escapeHtml(c.title):"ready")):"nothing generated yet";
 }
 function showCurrent(){
   const c=state.current; if(!c) return;
@@ -6919,6 +6985,22 @@ function initFolds(){
       head.classList.add("fold-head");
       card.classList.add("closed");
       head.addEventListener("click",function(){ card.classList.toggle("closed"); });
+    }
+  }
+  /* v1.1.14: the Embedded (Title & Keywords) card is folded shut by default —
+     the front shows only its one-line head; details open on click. */
+  var metaBodyEl=document.getElementById("metaBody");
+  var mcard=metaBodyEl?metaBodyEl.closest(".card"):null;
+  if(mcard&&!mcard._vfFold){
+    mcard._vfFold=true;
+    var mhead=mcard.querySelector(":scope > h3");
+    if(mhead){
+      var mbody=document.createElement("div"); mbody.className="fold-body";
+      Array.prototype.slice.call(mcard.children).forEach(function(ch){ if(ch!==mhead) mbody.appendChild(ch); });
+      mcard.appendChild(mbody);
+      mhead.classList.add("fold-head");
+      mcard.classList.add("closed");
+      mhead.addEventListener("click",function(){ mcard.classList.toggle("closed"); });
     }
   }
 }
